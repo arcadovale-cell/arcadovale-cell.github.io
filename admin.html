@@ -39,6 +39,9 @@ h2,h3{margin:1.2rem 0 .6rem}
 .pc button{border:1px solid var(--g);border-radius:6px;background:none}
 .lg{max-width:440px;margin:10vh auto;text-align:center}
 [hidden]{display:none!important}
+.er{color:#9c2b1c;font-weight:600}
+.ok{color:#2f6b2f}
+#who{color:var(--g2)}
 </style>
 </head>
 <body>
@@ -49,6 +52,7 @@ h2,h3{margin:1.2rem 0 .6rem}
 <button class="tb" data-t="p" aria-pressed="false">Peças</button>
 <button class="tb" data-t="x" aria-pressed="false">Processos</button>
 </nav>
+<small id="who" hidden></small>
 <a href="./">Ver site</a>
 <button class="tb" id="out" hidden>Sair</button>
 </header>
@@ -62,7 +66,8 @@ h2,h3{margin:1.2rem 0 .6rem}
 </section>
 <div id="ap" hidden>
 <section data-s="d">
-<h2>Visão geral</h2><div class="k" id="kp"></div>
+<h2>Visão geral</h2>
+<p><button class="b" id="tw" type="button">Testar permissão de gravação</button> <span id="tr" role="status"></span></p><div class="k" id="kp"></div>
 <h3>Peças por categoria</h3><div id="br"></div>
 <h3>Pontos de atenção</h3><ul id="al"></ul>
 <h3>Últimas alterações</h3><div id="lo"></div>
@@ -99,11 +104,24 @@ const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 let tok=sessionStorage.getItem("tk")||"",DB,sha,img="",ed=null;
 const eur=v=>v?(isNaN(v)?v:Number(v).toLocaleString("pt-PT")+" €"):"Preço sob consulta";
 const b64=s=>{let b="";new TextEncoder().encode(s).forEach(x=>b+=String.fromCharCode(x));return btoa(b)};
-const fail=x=>/not accessible|forbidden|403/i.test(x.message)?"O código não tem permissão de escrita (Contents: Read and write) neste repositório.":x.message;
+const say=(s,x,k)=>{const e=$(s);e.textContent=x;e.className=k===0?"er":k===1?"ok":""};
+function fail(x,c){
+  const s=x.status,m=x.message||"";
+  if(s===0)return "Sem ligação ao GitHub. Verifique a internet e tente outra vez.";
+  if(s===401)return "O código não é válido: está errado, expirou ou foi apagado. Crie um novo no GitHub (Settings → Developer settings → Fine-grained tokens) e entre outra vez.";
+  if(/rate limit/i.test(m))return "O GitHub pediu uma pausa por excesso de pedidos. Espere alguns minutos e tente outra vez.";
+  if(s===409||/sha/i.test(m))return "Outra alteração foi gravada entretanto (talvez noutro separador). Recarreguei os dados: repita a ação.";
+  if(s===403||(s===404&&c!=="login"))return "Sem permissão para gravar. No GitHub, abra o código e confirme: Resource owner = "+O+"; Repository access = Only select repositories → "+R+"; Contents = Read and write. Se a conta for uma organização, aprove o código em Pending requests. Depois use o botão “Testar permissão de gravação”.";
+  if(s===404)return "O GitHub não encontrou o repositório "+R+" com este código. Confirme que o código tem acesso a esse repositório (Repository access) e que o ficheiro pecas.json foi carregado.";
+  if(s===422)return "O GitHub recusou os dados enviados. Tente outra vez; se repetir, envie esta mensagem ao suporte: "+m;
+  return "Erro inesperado do GitHub ("+(s||"?")+"): "+m;
+}
 async function api(u,o){
-  const r=await fetch(API+u,{...o,headers:{Authorization:"Bearer "+tok,Accept:"application/vnd.github+json","Content-Type":"application/json"}});
-  const j=await r.json();
-  if(!r.ok)throw new Error(r.status===401?"Código inválido ou expirado.":j.message||String(r.status));
+  let r;
+  try{r=await fetch(API+u,{...o,headers:{Authorization:"Bearer "+tok,Accept:"application/vnd.github+json","Content-Type":"application/json"}})}
+  catch(e){throw Object.assign(new Error("rede"),{status:0})}
+  const j=await r.json().catch(()=>({}));
+  if(!r.ok)throw Object.assign(new Error(j.message||String(r.status)),{status:r.status});
   return j;
 }
 async function load(){
@@ -117,12 +135,21 @@ async function saveDB(m){
   const r=await commit("pecas.json",b64(JSON.stringify(DB)),m,sha);sha=r.content.sha;
 }
 $("#in").onclick=async()=>{
-  tok=$("#tk").value.trim()||tok;if(!tok)return;$("#lm").textContent="A verificar…";
+  tok=$("#tk").value.trim()||tok;if(!tok)return;say("#lm","A verificar…",2);
   try{await api("");await load();sessionStorage.setItem("tk",tok);start()}
-  catch(e){tok="";sessionStorage.removeItem("tk");$("#lm").textContent=e.message}
+  catch(e){tok="";sessionStorage.removeItem("tk");say("#lm",fail(e,"login"),0)}
 };
 $("#out").onclick=()=>{sessionStorage.removeItem("tk");location.reload()};
-function start(){$("#lg").hidden=true;$("#ap").hidden=false;$("#nv").hidden=false;$("#out").hidden=false;tab("d")}
+$("#tw").onclick=async()=>{
+  say("#tr","A testar…",2);
+  try{let s;try{s=(await api("/contents/admin-check.txt?ref="+BR+"&t="+Date.now())).sha}catch(e){if(e.status!==404)throw e}
+    await commit("admin-check.txt",b64("Teste de gravação: "+new Date().toISOString()),"Teste de permissão",s);
+    say("#tr","Tudo certo: este código pode gravar neste repositório.",1)}
+  catch(e){say("#tr",fail(e),0)}
+};
+function start(){
+  fetch("https://api.github.com/user",{headers:{Authorization:"Bearer "+tok}}).then(r=>r.json()).then(u=>{if(u.login){$("#who").textContent="Conta: "+u.login+(u.login!==O?" (diferente de "+O+")":"");$("#who").hidden=false}}).catch(()=>{});
+$("#lg").hidden=true;$("#ap").hidden=false;$("#nv").hidden=false;$("#out").hidden=false;tab("d")}
 function tab(t){
   $$("[data-s]").forEach(s=>s.hidden=s.dataset.s!==t);
   $$(".tb[data-t]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.t===t));
@@ -150,24 +177,24 @@ function list(){
     r.querySelector("img").src=p.img;r.querySelector("strong").textContent=p.n;
     r.querySelector("small").textContent=[p.r,p.c,p.s,eur(p.pr)].join(" · ");
     const [e,d]=r.querySelectorAll("button");
-    e.onclick=()=>{ed=p.id;img=p.img;$("#f_n").value=p.n;$("#f_c").value=p.c;$("#f_e").value=p.e||"";$("#f_m").value=p.m||"";$("#f_k").value=p.k||"";$("#f_pr").value=p.pr||"";$("#f_s").value=p.s||"Disponível";$("#f_d").value=p.d||"";$("#f_p").src=p.img;$("#f_p").hidden=false;$("#ms").textContent="A editar "+p.r+".";$("#fm").scrollIntoView({behavior:"smooth"})};
+    e.onclick=()=>{ed=p.id;img=p.img;$("#f_n").value=p.n;$("#f_c").value=p.c;$("#f_e").value=p.e||"";$("#f_m").value=p.m||"";$("#f_k").value=p.k||"";$("#f_pr").value=p.pr||"";$("#f_s").value=p.s||"Disponível";$("#f_d").value=p.d||"";$("#f_p").src=p.img;$("#f_p").hidden=false;say("#ms","A editar "+p.r+".",2);$("#fm").scrollIntoView({behavior:"smooth"})};
     d.onclick=async()=>{if(!confirm("Eliminar “"+p.n+"”?"))return;
-      try{DB.p.splice(DB.p.indexOf(p),1);await saveDB("Eliminou "+p.n);list()}catch(x){$("#ms").textContent=fail(x);await load().catch(()=>{});list()}};
+      try{DB.p.splice(DB.p.indexOf(p),1);await saveDB("Eliminou "+p.n);list()}catch(x){say("#ms",fail(x),0);await load().catch(()=>{});list()}};
     l.appendChild(r);
   });
 }
 function reset(){ed=null;img="";$("#fm").reset();$("#f_p").hidden=true}
-$("#f_x").onclick=()=>{reset();$("#ms").textContent=""};
+$("#f_x").onclick=()=>{reset();say("#ms","",2)};
 $("#f_i").onchange=async e=>{
   const f=e.target.files[0];if(!f)return;
   try{const b=await createImageBitmap(f),s=Math.min(1,900/Math.max(b.width,b.height)),c=document.createElement("canvas");
     c.width=Math.round(b.width*s);c.height=Math.round(b.height*s);c.getContext("2d").drawImage(b,0,0,c.width,c.height);
     img=c.toDataURL("image/jpeg",.82);$("#f_p").src=img;$("#f_p").hidden=false}
-  catch(x){$("#ms").textContent="Não foi possível ler esta imagem."}
+  catch(x){say("#ms","Não foi possível ler esta imagem. Tente outra foto (JPG ou PNG).",0)}
 };
 $("#fm").onsubmit=async e=>{
-  e.preventDefault();if(!img){$("#ms").textContent="Escolha uma foto da peça.";return}
-  $("#ms").textContent="A guardar… pode demorar alguns segundos.";
+  e.preventDefault();if(!img){say("#ms","Escolha uma foto da peça antes de guardar.",0);return}
+  say("#ms","A guardar… pode demorar alguns segundos.",2);
   try{
     let path=img;
     if(img.startsWith("data:")){path="img/p"+Date.now()+".jpg";await commit(path,img.split(",")[1],"Foto: "+$("#f_n").value.trim())}
@@ -175,8 +202,8 @@ $("#fm").onsubmit=async e=>{
     if(ed)Object.assign(DB.p.find(p=>p.id===ed),o);
     else{o.id="p"+Date.now();o.r="AV-"+String(++DB.seq).padStart(3,"0");DB.p.unshift(o)}
     await saveDB((ed?"Editou ":"Adicionou ")+o.n);
-    reset();list();$("#ms").textContent="Guardado. O site público atualiza em 1 a 3 minutos.";
-  }catch(x){$("#ms").textContent=fail(x);await load().catch(()=>{});list()}
+    reset();list();say("#ms","Guardado. O site público atualiza em 1 a 3 minutos.",1);
+  }catch(x){say("#ms",fail(x),0);await load().catch(()=>{});list()}
 };
 function proc(){
   const S=["Disponível","Reservada","Vendida"],pp=$("#pp");pp.innerHTML="";
@@ -187,9 +214,9 @@ function proc(){
       [[-1,"◀"],[1,"▶"]].forEach(([d,l])=>{
         const j=i+d;if(j<0||j>2)return;
         const b=document.createElement("button");b.type="button";b.textContent=l;b.title="Mover para "+S[j];
-        b.onclick=async()=>{$("#mx").textContent="A guardar…";
-          try{p.s=S[j];await saveDB("Moveu "+p.n+" para "+S[j]);$("#mx").textContent="Guardado.";proc()}
-          catch(x){$("#mx").textContent=fail(x);await load().catch(()=>{});proc()}};
+        b.onclick=async()=>{say("#mx","A guardar…",2);
+          try{p.s=S[j];await saveDB("Moveu "+p.n+" para "+S[j]);say("#mx","Guardado.",1);proc()}
+          catch(x){say("#mx",fail(x),0);await load().catch(()=>{});proc()}};
         c.appendChild(b);
       });
       col.appendChild(c);
