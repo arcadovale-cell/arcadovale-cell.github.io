@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="pt-PT" data-theme="light" style="color-scheme: light;"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Arca do Vale · Antiquário e Velharias na Serra do Açor</title>
+
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IM+Fell+English+SC&amp;family=Cinzel:wght@500;600&amp;family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&amp;display=swap">
+<style>
+:root{--espresso:#1e120b;--walnut:#3a2214;--gold:#c9954a;--gold2:#e2b66f;--paper:#f3e6cf;--paper2:#ead8b8;--ink:#2b1a10;--cream:#f6ead4;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light}
+html{scroll-behavior:smooth;scroll-padding-top:84px}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--paper:#2a1a10;--paper2:#33200f;--ink:#f0e2c8;color-scheme:dark}}
+:root[data-theme="dark"]{--paper:#2a1a10;--paper2:#33200f;--ink:#f0e2c8;color-scheme:dark}
+*,*::before,*::after{box-sizing:inherit}
+body{margin:0;background:var(--espresso);color:var(--ink);font-family:"Cormorant Garamond",Georgia,serif;font-size:1.2rem;line-height:1.55}
+h1,h2,h3{font-family:Cinzel,"Cormorant Garamond",Georgia,serif;font-weight:500;margin:0;line-height:1.15}
+a{color:inherit}
+img{max-width:100%;display:block}
+:focus-visible{outline:2px solid var(--gold2);outline-offset:3px}
+.wrap{width:min(1120px,100% - 2.5rem);margin-inline:auto}
+.btn{display:inline-flex;align-items:center;gap:.6rem;padding:.75rem 1.7rem;border:1px solid var(--gold);border-radius:6px;background:transparent;color:var(--cream);font:inherit;font-size:1.1rem;text-decoration:none;cursor:pointer;transition:background .2s,color .2s}
+.btn:hover{background:var(--gold);color:var(--espresso)}
+.btn.solid{background:var(--walnut);border-color:var(--walnut);color:var(--cream)}
+.btn.solid:hover{background:var(--gold);border-color:var(--gold);color:var(--espresso)}
+.rule{display:flex;align-items:center;gap:1.2rem;color:var(--gold)}
+.rule::before,.rule::after{content:"";flex:1;height:1px;background:currentColor;opacity:.6}
+svg.i{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.6}
+svg.i.f{fill:currentColor;stroke:none}
+
+/* cabeçalho */
+header{position:fixed;inset:0 0 auto 0;z-index:50;padding-top:env(safe-area-inset-top,0px);transition:background .3s,box-shadow .3s}
+header.solid{background:rgba(30,18,11,.96);box-shadow:0 2px 14px rgba(0,0,0,.4)}
+.bar{display:flex;align-items:center;gap:2rem;height:76px;color:var(--cream)}
+.logo{width:56px;height:56px;border-radius:50%;flex:none}
+nav{display:flex;gap:2rem;margin-inline:auto}
+nav a,.dd>button{color:var(--cream);text-decoration:none;font:inherit;background:none;border:0;padding:.3rem 0;cursor:pointer;border-bottom:1px solid transparent}
+nav a:hover,nav a.on,.dd>button:hover{color:var(--gold2);border-color:var(--gold)}
+.dd{position:relative}
+.dd ul{display:none;position:absolute;top:100%;left:-1rem;min-width:11rem;margin:0;padding:.5rem;list-style:none;background:var(--espresso);border:1px solid var(--gold);border-radius:6px}
+.dd:hover ul,.dd:focus-within ul{display:block}
+.dd li a{display:block;padding:.4rem .7rem;border:0}
+.soc{display:flex;gap:.9rem}
+.soc a{color:var(--cream);display:grid;place-items:center}
+.soc a:hover{color:var(--gold2)}
+.burger{display:none;margin-left:auto;background:none;border:1px solid var(--gold);border-radius:6px;color:var(--cream);padding:.4rem .6rem;font:inherit;cursor:pointer}
+
+/* hero */
+.hero{position:relative;min-height:min(100svh,760px);display:flex;align-items:center;padding:110px 0 70px;color:var(--cream);
+background:linear-gradient(90deg,var(--espresso) 32%,rgba(30,18,11,.55) 62%,rgba(30,18,11,.15)),url(img/a1c05b48.jpg) right center/cover no-repeat,var(--espresso)}
+.hero h1{font-size:clamp(2.2rem,6.4vw,4.6rem);letter-spacing:.02em}
+.hero .sub{font-family:Cinzel,serif;color:var(--gold);font-size:clamp(1rem,2.4vw,1.6rem);letter-spacing:.08em;margin:.6rem 0 1rem}
+.hero .rule{max-width:430px;margin-bottom:1.2rem}
+.hero em{display:block;font-size:clamp(1.3rem,3vw,1.9rem);margin-bottom:2rem}
+
+[hidden]{display:none!important}
+#contactos .contact{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:2.5rem 2rem;align-items:start;justify-items:center;text-align:center}
+#contactos .contact div{min-width:0}
+#contactos .fc{display:flex;flex-direction:column;align-items:center;gap:1rem;width:100%}
+#contactos .fc h3{flex-basis:auto;margin:0}
+#contactos .row{display:flex;flex-wrap:wrap;justify-content:center;align-items:flex-start;gap:1rem 2rem}
+#contactos .ct{max-width:230px;overflow-wrap:anywhere}
+#contactos .ct svg.i,#contactos .soc svg.i{width:44px;height:44px}
+#contactos .soc{gap:1.2rem}
+:root{--bronze:#8a5a22}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bronze:#e2b66f}}
+:root[data-theme="dark"]{--bronze:#e2b66f}
+.fc{display:flex;flex-wrap:wrap;justify-content:center;align-items:flex-start;gap:.5rem 2rem}
+.fc h3{flex-basis:100%}
+.ct{display:flex;flex-direction:column;align-items:center;gap:.4rem;color:var(--ink);text-decoration:none}
+.ct svg.i{width:42px;height:42px;color:var(--bronze);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.ct:hover span{text-decoration:underline}
+#painel{position:fixed;inset:0;z-index:100;overflow:auto;background:var(--paper);color:var(--ink);padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+body.pm{overflow:hidden}
+.ph{position:sticky;top:0;z-index:2;display:flex;flex-wrap:wrap;align-items:center;gap:.8rem 1.2rem;padding:.8rem 1.2rem;background:var(--espresso);color:var(--cream)}
+.ph strong{font-family:Cinzel,serif;font-size:1.1rem}
+.pt{display:flex;gap:.4rem;flex-wrap:wrap;margin-inline:auto}
+.pt button,#pclose{padding:.35rem .9rem;border:1px solid var(--gold);border-radius:99px;background:transparent;color:var(--cream);font:inherit;cursor:pointer}
+.pt button[aria-pressed="true"]{background:var(--gold);color:var(--espresso)}
+.pb{width:min(1100px,100% - 2rem);margin:1.5rem auto 4rem}
+.pb h2{margin:1.2rem 0 .8rem}.pb h3{margin:1.2rem 0 .5rem}
+.kpi{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:.8rem}
+.kpi div{background:var(--paper2);border:1px solid rgba(201,149,74,.5);border-radius:8px;padding:.8rem 1rem}
+.kpi b{display:block;font-family:Cinzel,serif;font-size:1.6rem}
+.bar2{display:flex;align-items:center;gap:.7rem;margin:.35rem 0}.bar2 i{display:block;height:14px;background:var(--gold);border-radius:4px}
+.pipe{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:1rem}
+.pipe>div{background:var(--paper2);border-radius:8px;padding:.8rem}
+.pc{display:flex;gap:.5rem;align-items:center;padding:.5rem;border:1px solid rgba(201,149,74,.5);border-radius:6px;margin:.4rem 0;background:var(--paper)}
+.pc span{flex:1}.pc button{padding:.1rem .6rem;border:1px solid var(--gold);border-radius:6px;background:transparent;color:var(--ink);cursor:pointer}
+.name{font-family:"IM Fell English SC","IM Fell English",Georgia,serif;font-weight:400;letter-spacing:.04em}
+.hero h1.name{font-size:clamp(2.8rem,9vw,5.8rem)}
+footer h2.name{font-size:1.8rem}
+.soc svg.i{width:28px;height:28px}
+.soc a{transition:transform .2s}.soc a:hover{transform:translateY(-2px)}
+.contact .soc{gap:1.6rem}.contact .soc svg.i{width:52px;height:52px}
+footer .adm{color:var(--gold2);font-size:1rem}
+#dd{white-space:pre-line}
+.aform{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:.7rem;margin:1.5rem 0 2.2rem}
+.aform input,.aform select,.aform textarea{width:100%;padding:.55rem .8rem;border:1px solid var(--gold);border-radius:6px;background:transparent;color:var(--ink);font:inherit}
+.aform textarea,.aform label,.aform>div,.aform small,.aform #f_p{grid-column:1/-1}
+.aform #f_p{max-width:180px;border-radius:6px}
+.arow{display:flex;gap:1rem;align-items:center;padding:.6rem 0;border-bottom:1px solid rgba(201,149,74,.4)}
+.arow img{width:56px;height:56px;object-fit:cover;border-radius:6px}
+.arow div{flex:1}.arow small{display:block;opacity:.8}
+.arow button,.abtns .btn{padding:.3rem .9rem;font-size:1rem;color:var(--cream);background:var(--walnut)}
+.abtns{display:flex;flex-wrap:wrap;gap:.7rem;margin-top:1.2rem}
+/* secções claras */
+.light{background:var(--paper);padding:4rem 0}
+.light h2{font-size:clamp(1.6rem,3.6vw,2.3rem);text-align:center}
+.light .rule{margin-bottom:2rem}
+.cols{display:grid;grid-template-columns:repeat(3,1fr);gap:1.4rem}
+.col{position:relative;display:block;aspect-ratio:313/250;border-radius:8px;overflow:hidden;box-shadow:0 6px 18px rgba(40,20,5,.35);border:0;padding:0;cursor:pointer;font:inherit}
+.col img{width:100%;height:100%;object-fit:cover;transition:transform .5s}
+.col:hover img{transform:scale(1.05)}
+.col span{position:absolute;inset:auto 0 0;padding:2.2rem 1rem .9rem;text-align:center;color:#fff;font-size:1.5rem;background:linear-gradient(transparent,rgba(30,12,3,.85))}
+.more{display:block;margin:1.8rem auto 0;width:fit-content;color:#8a5a22;text-decoration:none}
+.more:hover{text-decoration:underline}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .more{color:var(--gold2)}}
+
+/* destaque */
+.feat{display:grid;grid-template-columns:1.1fr 1fr;background:var(--paper2)}
+.feat img{width:100%;height:100%;object-fit:cover;min-height:280px}
+.feat div{padding:3rem 2rem;align-self:center;text-align:center}
+.feat h2{font-size:clamp(1.7rem,3.8vw,2.6rem)}
+.feat p{margin:1rem 0 1.6rem}
+
+/* catálogo */
+.tools{display:flex;flex-wrap:wrap;gap:.7rem;justify-content:center;margin-bottom:1.8rem}
+.chip{padding:.4rem 1.1rem;border:1px solid var(--gold);border-radius:99px;background:transparent;color:var(--ink);font:inherit;cursor:pointer}
+.chip[aria-pressed="true"]{background:var(--walnut);border-color:var(--walnut);color:var(--cream)}
+.search{padding:.45rem 1rem;border:1px solid var(--gold);border-radius:99px;background:transparent;color:var(--ink);font:inherit;min-width:12rem}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(235px,1fr));gap:1.4rem}
+.card{background:var(--paper2);border:1px solid rgba(201,149,74,.5);border-radius:8px;overflow:hidden;text-align:left;font:inherit;color:inherit;padding:0;cursor:pointer;transition:transform .2s,box-shadow .2s}
+.card:hover{transform:translateY(-3px);box-shadow:0 8px 20px rgba(40,20,5,.3)}
+.card img{aspect-ratio:1;width:100%;object-fit:cover}
+.card div{padding:.9rem 1rem 1.1rem}
+.card h3{font-size:1.05rem}
+.card small{display:block;color:#8a5a22;font-size:1rem}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .card small{color:var(--gold2)}}
+.empty{text-align:center;grid-column:1/-1}
+dialog{border:1px solid var(--gold);border-radius:10px;padding:0;max-width:min(720px,94vw);background:var(--paper);color:var(--ink)}
+dialog::backdrop{background:rgba(15,8,3,.7)}
+.mod{display:grid;grid-template-columns:1fr 1fr}
+.mod img{width:100%;height:100%;object-fit:cover;min-height:260px}
+.mod div{padding:1.6rem}
+.mod h3{font-size:1.4rem;margin-bottom:.4rem}
+.mod .x{float:right;background:none;border:0;color:inherit;font-size:1.6rem;cursor:pointer;line-height:1}
+.mod .btn{margin-top:1rem;color:var(--cream);background:var(--walnut)}
+
+/* sobre */
+.about{max-width:700px;margin-inline:auto;text-align:center}
+.about p{margin:0 0 1rem}
+
+/* chamada */
+.cta{background:var(--walnut);color:var(--cream);padding:3rem 0}
+.cta .wrap{display:grid;grid-template-columns:1fr 1fr;gap:2.5rem;align-items:center}
+.cta h2{font-style:italic;font-family:"Cormorant Garamond",serif;font-size:clamp(1.8rem,4vw,2.5rem)}
+.cta form{display:grid;gap:.7rem}
+.cta input,.cta textarea{width:100%;padding:.6rem .8rem;border:1px solid var(--gold);border-radius:6px;background:rgba(0,0,0,.25);color:var(--cream);font:inherit}
+.cta ::placeholder{color:#cdb68f}
+.cta .btn{justify-content:center}
+
+/* contactos + rodapé */
+.contact{display:flex;flex-wrap:wrap;gap:2rem;justify-content:center;text-align:center}
+.contact div{min-width:200px}
+.contact h3{font-size:1.1rem;margin-bottom:.3rem}
+footer{background:#170d07;color:var(--cream);padding:2rem 0;border-top:1px solid var(--gold)}
+footer .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:1.5rem 2.5rem;justify-content:space-between}
+footer .logo{width:72px;height:72px}
+footer h2{font-size:1.3rem}
+footer small{color:var(--gold);font-size:1rem}
+footer em{color:var(--gold2)}
+.brand{display:flex;gap:1rem;align-items:center}
+
+@media (max-width:860px){
+.burger{display:block}
+.soc{display:none}
+nav{display:none;position:absolute;top:100%;left:0;right:0;flex-direction:column;gap:.2rem;padding:1rem 1.5rem 1.4rem;background:rgba(30,18,11,.98);margin:0}
+nav.open{display:flex}
+.dd ul{display:block;position:static;border:0;padding:0 0 0 1rem}
+.cols{grid-template-columns:1fr}
+.feat,.cta .wrap,.mod{grid-template-columns:1fr}
+.hero{background:linear-gradient(180deg,rgba(30,18,11,.82),rgba(30,18,11,.9)),url(img/a1c05b48.jpg) center/cover,var(--espresso)}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style><style>artifact-sync,artifact-local{display:contents}</style>
+<meta name="description" content="Arca do Vale, antiquário e velharias em Sorgaçosa, Serra do Açor. Mobiliário antigo, antiguidades e colecionismo: cada peça guarda uma história.">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://arcadovale-cell.github.io/">
+<meta property="og:type" content="website"><meta property="og:locale" content="pt_PT"><meta property="og:site_name" content="Arca do Vale">
+<meta property="og:title" content="Arca do Vale · Antiquário e Velharias na Serra do Açor"><meta property="og:description" content="Arca do Vale, antiquário e velharias em Sorgaçosa, Serra do Açor. Mobiliário antigo, antiguidades e colecionismo: cada peça guarda uma história.">
+<meta property="og:url" content="https://arcadovale-cell.github.io/"><meta property="og:image" content="https://arcadovale-cell.github.io/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 100 100%27%3E%3Ctext y=%27.9em%27 font-size=%2790%27%3E🗝️%3C/text%3E%3C/svg%3E">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Store", "name": "Arca do Vale", "description": "Arca do Vale, antiquário e velharias em Sorgaçosa, Serra do Açor. Mobiliário antigo, antiguidades e colecionismo: cada peça guarda uma história.", "url": "https://arcadovale-cell.github.io/", "image": "https://arcadovale-cell.github.io/og.jpg", "telephone": "+351926972668", "email": "arcadovale@gmail.com", "address": {"@type": "PostalAddress", "addressLocality": "Sorgaçosa", "addressCountry": "PT"}, "sameAs": ["https://www.instagram.com/arcadovale/"]}</script>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+<symbol id="ig" viewBox="0 0 24 24"><rect width="24" height="24" rx="6" fill="#3a2214" stroke="#c9954a" stroke-width="1"/><rect x="6" y="6" width="12" height="12" rx="3.6" fill="none" stroke="#e2b66f" stroke-width="1.6"/><circle cx="12" cy="12" r="2.8" fill="none" stroke="#e2b66f" stroke-width="1.6"/><circle cx="15.6" cy="8.4" r=".9" fill="#e2b66f" stroke="none"/></symbol>
+<symbol id="gm" viewBox="0 0 24 24"><rect width="24" height="24" rx="6" fill="#3a2214" stroke="#c9954a" stroke-width="1"/><rect x="5.5" y="7" width="13" height="10" rx="1.6" fill="none" stroke="#e2b66f" stroke-width="1.6"/><path d="M6 8.2l6 4.6 6-4.6" fill="none" stroke="#e2b66f" stroke-width="1.6" stroke-linejoin="round"/></symbol>
+<symbol id="wa" viewBox="0 0 24 24"><rect width="24" height="24" rx="6" fill="#3a2214" stroke="#c9954a" stroke-width="1"/><path transform="translate(5 5) scale(.58)" fill="#e2b66f" stroke="none" d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></symbol>
+<symbol id="mont" viewBox="0 0 48 48"><path d="M4 40L19 13l15 27"/><path d="M28 40l7-12 9 12"/><path d="M15 20.5l4 3 4-3"/><circle cx="38" cy="14" r="3"/><path d="M3 40h42"/></symbol>
+<symbol id="tel" viewBox="0 0 48 48"><path d="M7 17v-3.5C7 11.5 8.8 10 11 10h26c2.2 0 4 1.5 4 3.5V17"/><path d="M5 17h9v4H5zM34 17h9v4h-9z"/><path d="M11 25h26l6 16H5z"/><circle cx="24" cy="33" r="6.5"/><path d="M23.3 28.8v.01M20.7 30.2v.01M19.7 33.0v.01M20.7 35.8v.01M23.3 37.2v.01M26.1 36.7v.01M28.0 34.5v.01M28.0 31.5v.01" stroke-width="2.6"/></symbol>
+<symbol id="mail" viewBox="0 0 48 48"><path d="M6 30v-6a13 13 0 0 1 13-13h10a13 13 0 0 1 13 13v6z"/><path d="M12 24h16"/><path d="M44.5 22V8m0 0h-4v4.5h4"/><path d="M24 30v14M17 44h14"/></symbol>
+</svg>
+
+<header id="top" class="">
+<div class="wrap bar">
+<a href="#inicio" aria-label="Arca do Vale, início"><img class="logo" src="img/986acd10.jpg" alt="Logótipo Arca do Vale"></a>
+<button class="burger" id="burger" aria-expanded="false" aria-controls="menu">Menu</button>
+<nav id="menu" aria-label="Principal" class="">
+<a href="#inicio" class="on">Início</a>
+<div class="dd"><button type="button" aria-haspopup="true">Coleções ▾</button>
+<ul><li><a href="#catalogo" data-cat="Mobiliário">Mobiliário</a></li><li><a href="#catalogo" data-cat="Antiguidades">Antiguidades</a></li><li><a href="#catalogo" data-cat="Colecionismo">Colecionismo</a></li></ul></div>
+<a href="#sobre">Sobre nós</a>
+<a href="#contactos">Contactos</a>
+</nav>
+<div class="soc" data-soc=""></div>
+</div>
+</header>
+
+<main>
+<section class="hero" id="inicio">
+<div class="wrap">
+<h1 class="name">Arca do Vale</h1>
+<p class="sub">Antiquário &amp; Velharias</p>
+<div class="rule" aria-hidden="true">❦</div>
+<em>Cada peça guarda uma história.</em>
+<a class="btn" href="#colecoes">Descobrir coleção →</a>
+</div>
+</section>
+
+<section class="light" id="colecoes">
+<div class="wrap">
+<h2 class="rule">As nossas coleções</h2>
+<div class="cols">
+<button class="col" data-cat="Mobiliário"><img src="img/9606ac79.jpg" alt="Cómoda antiga em madeira"><span>Mobiliário</span></button>
+<button class="col" data-cat="Antiguidades"><img src="img/f5cd7df0.jpg" alt="Relógio de mesa dourado"><span>Antiguidades</span></button>
+<button class="col" data-cat="Colecionismo"><img src="img/5988a846.jpg" alt="Jarra azul e branca"><span>Colecionismo</span></button>
+</div>
+<a class="more" href="#catalogo" data-cat="Todos">Ver todas as coleções →</a>
+</div>
+</section>
+
+<section class="feat" aria-labelledby="dest">
+<img src="img/bab874de.jpg" alt="Livro antigo, relógio de bolso e chaves">
+<div>
+<h2 id="dest">Peças em destaque</h2>
+<p>Objetos únicos, com alma e história.</p>
+<a class="btn solid" href="#catalogo" data-cat="Todos">Explorar catálogo →</a>
+</div>
+</section>
+
+<section class="light" id="catalogo">
+<div class="wrap">
+<h2 class="rule">Catálogo</h2>
+<div class="tools" id="tools">
+<button class="chip" data-cat="Todos" aria-pressed="true">Todos</button>
+<button class="chip" data-cat="Mobiliário" aria-pressed="false">Mobiliário</button>
+<button class="chip" data-cat="Antiguidades" aria-pressed="false">Antiguidades</button>
+<button class="chip" data-cat="Colecionismo" aria-pressed="false">Colecionismo</button>
+<input class="search" id="q" type="search" placeholder="Procurar peça…" aria-label="Procurar peça">
+</div>
+<div class="grid" id="grid" aria-live="polite"></div>
+</div>
+</section>
+
+<section class="light" id="sobre" style="background:var(--paper2)">
+<div class="wrap about">
+<h2 class="rule">Sobre nós</h2>
+<p>Na Arca do Vale reunimos mobiliário, relógios, porcelanas, livros e outros objetos com passado, escolhidos um a um para voltarem a ter casa.</p>
+<p>Compramos, vendemos e avaliamos peças antigas. Se procura algo em particular, diga-nos: ajudamos a encontrá-lo.</p>
+</div>
+</section>
+
+<section class="cta">
+<div class="wrap">
+<div><h2>Tem uma peça especial?</h2><p>Fale connosco e dê uma nova vida aos seus tesouros.</p></div>
+<form id="sell">
+<input id="sn" placeholder="O seu nome" aria-label="O seu nome" required="">
+<textarea id="sd" rows="3" placeholder="Descreva a peça (tipo, estado, medidas)" aria-label="Descrição da peça" required=""></textarea>
+<button class="btn" type="submit">Enviar por WhatsApp</button>
+</form>
+</div>
+</section>
+
+<section class="light" id="contactos">
+<div class="wrap">
+<h2 class="rule">Contactos</h2>
+<div class="contact">
+<div class="fc"><h3>Onde estamos</h3><div class="row"><a class="ct" href="https://www.google.com/maps/search/?api=1&amp;query=Sorga%C3%A7osa%2C%20Serra%20do%20A%C3%A7or" target="_blank" rel="noopener"><svg class="i" aria-hidden="true"><use href="#mont"/></svg><span>Sorgaçosa, Serra do Açor</span></a></div></div>
+<div class="fc"><h3>Fale connosco</h3><div class="row"><a class="ct" href="tel:+351926972668"><svg class="i" aria-hidden="true"><use href="#tel"/></svg><span>+351 926 972 668</span></a><a class="ct" href="mailto:arcadovale@gmail.com"><svg class="i" aria-hidden="true"><use href="#mail"/></svg><span>arcadovale@gmail.com</span></a></div></div>
+<div class="fc"><h3>Redes sociais</h3><div class="row soc" data-soc></div></div>
+</div>
+</div>
+</section>
+
+</main>
+<footer>
+<div class="wrap">
+<div class="brand"><img class="logo" src="img/986acd10.jpg" alt=""><div><h2 class="name">Arca do Vale</h2><small>Antiquário &amp; Velharias</small><br><small>Sorgaçosa, Serra do Açor</small></div></div>
+<div class="soc" data-soc=""></div>
+<em>Cada peça guarda uma história.</em>
+</div>
+</footer>
+
+<dialog id="dlg" aria-labelledby="dt"><div class="mod"><img id="di" alt=""><div><button class="x" id="dx" aria-label="Fechar">×</button><h3 id="dt"></h3><small id="dc"></small><p id="dd"></p><p><strong id="dp"></strong></p><a class="btn" id="dw" href="#" target="_blank" rel="noopener">Pedir informação →</a></div></div></dialog>
+
+<script type="application/json" id="data">{"seq": 8, "p": [{"id": "p1", "r": "AV-001", "n": "Caixa", "c": "Mobiliário", "e": "2101", "m": "150x140x230", "k": "bom", "pr": "150", "s": "Disponível", "d": "Cómoda em madeira com ferragens em latão e linhas curvas. Ideal para quarto ou entrada.", "img": "img/233eeb78.jpg"}, {"id": "p2", "r": "AV-002", "n": "Arca com ferragens", "c": "Mobiliário", "e": "", "m": "", "k": "", "pr": "", "s": "Disponível", "d": "Arca robusta com cantos reforçados e fechadura. Serve de baú, banco ou peça de decoração.", "img": "img/38dbf1be.jpg"}, {"id": "p3", "r": "AV-003", "n": "Relógio de mesa dourado", "c": "Antiguidades", "e": "", "m": "", "k": "", "pr": "", "s": "Disponível", "d": "Relógio de mesa com caixa trabalhada em metal dourado e mostrador de números romanos.", "img": "img/d1a90eea.jpg"}, {"id": "p4", "r": "AV-004", "n": "Candeeiro a petróleo", "c": "Antiguidades", "e": "", "m": "", "k": "", "pr": "", "s": "Disponível", "d": "Candeeiro em latão com redoma de vidro, para decoração ou luz de ambiente.", "img": "img/a2042482.jpg"}, {"id": "p5", "r": "AV-005", "n": "Relógio de bolso", "c": "Antiguidades", "e": "", "m": "", "k": "", "pr": "", "s": "Disponível", "d": "Relógio de bolso com corrente e mostrador em romanos.", "img": "img/59385f13.jpg"}, {"id": "p6", "r": "AV-006", "n": "Chaves antigas", "c": "Colecionismo", "e": "", "m": "", "k": "", "pr": "", "s": "Disponível", "d": "Conjunto de chaves de ferro e latão, com argolas trabalhadas.", "img": "img/1a6898c4.jpg"}, {"id": "p7", "r": "AV-007", "n": "Jarra azul e branca", "c": "Colecionismo", "e": "", "m": "", "k": "", "pr": "", "s": "Disponível", "d": "Jarra em porcelana com decoração floral azul sobre fundo branco.", "img": "img/b25f656e.jpg"}, {"id": "p8", "r": "AV-008", "n": "Livros encadernados", "c": "Colecionismo", "e": "", "m": "", "k": "", "pr": "", "s": "Disponível", "d": "Livros antigos com encadernação em couro e lombadas gravadas.", "img": "img/89eda69d.jpg"}]}</script>
+<script>
+// ——— CONFIGURAÇÃO: preencha estes dados ———
+const WA = "351926972668";
+const FB = "";
+const IG = "https://www.instagram.com/arcadovale/";
+
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+let DB=JSON.parse($("#data").textContent),P=DB.p;
+const eur=v=>v?(isNaN(v)?v:Number(v).toLocaleString("pt-PT")+" €"):"Preço sob consulta";
+const wa=m=>"https://wa.me/"+WA+"?text="+encodeURIComponent(m);
+let cat="Todos";
+
+function render(){
+  const q=$("#q").value.trim().toLowerCase(), g=$("#grid");
+  const l=P.filter(p=>(cat==="Todos"||p.c===cat)&&(p.n+" "+p.d+" "+(p.r||"")).toLowerCase().includes(q));
+  g.innerHTML="";
+  if(!l.length){g.innerHTML='<p class="empty">Não encontrámos peças com essa pesquisa. Escreva-nos pelo WhatsApp e procuramos por si.</p>';return}
+  l.forEach(p=>{
+    const b=document.createElement("button");b.className="card";
+    b.innerHTML='<img alt="" loading="lazy"><div><h3></h3><small></small></div>';
+    b.querySelector("img").src=p.img;b.querySelector("img").alt=p.n;
+    b.querySelector("h3").textContent=p.n;b.querySelector("small").textContent=p.c+" · "+(p.s==="Vendida"?"Vendida":p.s==="Reservada"?"Reservada":eur(p.pr));
+    b.onclick=()=>showP(p);g.appendChild(b);
+  });
+}
+function setCat(c){
+  cat=c;$$(".chip").forEach(x=>x.setAttribute("aria-pressed",x.dataset.cat===c));render();
+}
+function showP(p){
+  $("#di").src=p.img;$("#di").alt=p.n;$("#dt").textContent=p.n;$("#dc").textContent=p.c;
+  $("#dd").textContent=[p.d,p.e&&"Época: "+p.e,p.m&&"Medidas: "+p.m,p.k&&"Estado: "+p.k,p.r&&"Ref. "+p.r].filter(Boolean).join("\n");$("#dp").textContent=(p.s==="Vendida"?"Vendida":eur(p.pr));
+  $("#dw").href=wa("Olá! Tenho interesse na peça “"+p.n+"”. Ainda está disponível?");
+  $("#dlg").showModal();
+}
+$$(".chip").forEach(b=>b.onclick=()=>setCat(b.dataset.cat));
+$$("[data-cat]:not(.chip)").forEach(a=>a.addEventListener("click",()=>{setCat(a.dataset.cat);$("#menu").classList.remove("open");
+  if(a.tagName==="BUTTON")$("#catalogo").scrollIntoView({behavior:"smooth"})}));
+$("#q").oninput=render;
+$("#dx").onclick=()=>$("#dlg").close();
+$("#dlg").addEventListener("click",e=>{if(e.target===$("#dlg"))$("#dlg").close()});
+
+$("#sell").onsubmit=e=>{e.preventDefault();
+  window.open(wa("Olá! O meu nome é "+$("#sn").value+". Tenho uma peça para mostrar: "+$("#sd").value),"_blank","noopener")};
+$$("[data-wa]").forEach(a=>a.href=wa(a.dataset.wa));
+
+const ic=(id,l,h)=>'<a href="'+h+'"'+(h.startsWith("mailto:")?"":' target="_blank" rel="noopener"')+' aria-label="'+l+'" title="'+l+'"><svg class="i f"><use href="#'+id+'"/></svg></a>';
+$$("[data-soc]").forEach(s=>{s.innerHTML=ic("ig","Instagram",IG)+ic("gm","Gmail: arcadovale@gmail.com","mailto:arcadovale@gmail.com")+ic("wa","WhatsApp",wa("Olá! Gostaria de mais informação."))});
+
+const hd=$("#top"),bg=$("#burger");
+const sc=()=>hd.classList.toggle("solid",scrollY>40);sc();addEventListener("scroll",sc,{passive:true});
+bg.onclick=()=>{const o=$("#menu").classList.toggle("open");bg.setAttribute("aria-expanded",o)};
+$$("nav a").forEach(a=>a.addEventListener("click",()=>$("#menu").classList.remove("open")));
+render();
+
+</script>
+
+
+</body></html>
