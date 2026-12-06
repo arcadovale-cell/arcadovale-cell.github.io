@@ -300,6 +300,7 @@ nav.open{display:flex}
 <div class="brand"><img class="logo" src="img/986acd10.jpg" alt=""><div><h2 class="name">Arca do Vale</h2><small>Antiquário &amp; Velharias</small><br><small>Sorgaçosa, Serra do Açor</small></div></div>
 <div class="soc" data-soc=""></div>
 <em>Cada peça guarda uma história.</em>
+<a class="adm" href="admin.html">Administração</a>
 </div>
 </footer>
 
@@ -360,6 +361,7 @@ bg.onclick=()=>{const o=$("#menu").classList.toggle("open");bg.setAttribute("ari
 $$("nav a").forEach(a=>a.addEventListener("click",()=>$("#menu").classList.remove("open")));
 render();
 
+fetch("pecas.json?v="+Date.now()).then(r=>r.ok?r.json():null).then(d=>{if(d&&Array.isArray(d.p)){DB=d;P=d.p;render()}}).catch(()=>{});
 </script>
 
 
