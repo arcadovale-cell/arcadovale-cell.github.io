@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Administração · Arca do Vale</title>
+<style>
+:root{--e:#1e120b;--w:#3a2214;--g:#c9954a;--g2:#e2b66f;--p:#f3e6cf;--p2:#ead8b8;--i:#2b1a10;color-scheme:light}
+*{box-sizing:border-box}
+body{margin:0;background:var(--p);color:var(--i);font:1.1rem/1.5 "Cormorant Garamond",Georgia,serif}
+header{position:sticky;top:0;z-index:5;display:flex;flex-wrap:wrap;align-items:center;gap:.6rem 1.2rem;padding:.8rem 1.2rem;background:var(--e);color:#f6ead4}
+header strong{font-size:1.2rem;letter-spacing:.04em}
+header a{color:var(--g2)}
+nav{display:flex;gap:.4rem;flex-wrap:wrap;margin-inline:auto}
+button,input,select,textarea{font:inherit}
+button{cursor:pointer}
+.tb{padding:.3rem .9rem;border:1px solid var(--g);border-radius:99px;background:none;color:#f6ead4}
+.tb[aria-pressed=true]{background:var(--g);color:var(--e)}
+main{width:min(1050px,100% - 2rem);margin:1.5rem auto 4rem}
+h2,h3{margin:1.2rem 0 .6rem}
+.b{padding:.5rem 1.2rem;border:0;border-radius:6px;background:var(--w);color:#f6ead4}
+.f{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:.7rem;margin:1rem 0 2rem}
+.f input,.f select,.f textarea,.lg input{width:100%;padding:.55rem .8rem;border:1px solid var(--g);border-radius:6px;background:#fff8;color:inherit}
+.f .w{grid-column:1/-1}
+.f img{max-width:180px;border-radius:6px}
+.k{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:.8rem}
+.k div{background:var(--p2);border:1px solid #c9954a80;border-radius:8px;padding:.7rem 1rem}
+.k b{display:block;font-size:1.6rem}
+.r{display:flex;gap:1rem;align-items:center;padding:.6rem 0;border-bottom:1px solid #c9954a60}
+.r img{width:56px;height:56px;object-fit:cover;border-radius:6px}
+.r div{flex:1}.r small{display:block;opacity:.8}
+.bar{display:flex;align-items:center;gap:.7rem;margin:.3rem 0}
+.bar i{display:block;height:14px;background:var(--g);border-radius:4px}
+.pipe{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:1rem}
+.pipe>div{background:var(--p2);border-radius:8px;padding:.8rem}
+.pc{display:flex;gap:.5rem;align-items:center;margin:.4rem 0;padding:.5rem;border:1px solid #c9954a80;border-radius:6px;background:var(--p)}
+.pc span{flex:1}
+.pc button{border:1px solid var(--g);border-radius:6px;background:none}
+.lg{max-width:440px;margin:10vh auto;text-align:center}
+[hidden]{display:none!important}
+.er{color:#9c2b1c;font-weight:600}
+.ok{color:#2f6b2f}
+#who{color:var(--g2)}
+</style>
+</head>
+<body>
+<header>
+<strong>Arca do Vale · Administração</strong>
+<nav id="nv" hidden>
+<button class="tb" data-t="d" aria-pressed="true">Painel</button>
+<button class="tb" data-t="p" aria-pressed="false">Peças</button>
+<button class="tb" data-t="x" aria-pressed="false">Processos</button>
+</nav>
+<small id="who" hidden></small>
+<a href="./">Ver site</a>
+<button class="tb" id="out" hidden>Sair</button>
+</header>
+<main>
+<section id="lg" class="lg">
+<h1>Acesso do administrador</h1>
+<p>Cole o código de acesso (token) do GitHub. Fica só neste separador e apaga-se ao fechá-lo.</p>
+<p><input id="tk" type="password" autocomplete="off" placeholder="github_pat_…" aria-label="Código de acesso"></p>
+<p><button class="b" id="in">Entrar</button></p>
+<p id="lm" role="status"></p>
+</section>
+<div id="ap" hidden>
+<section data-s="d">
+<h2>Visão geral</h2>
+<p><button class="b" id="tw" type="button">Testar permissão de gravação</button> <span id="tr" role="status"></span></p><div class="k" id="kp"></div>
+<h3>Peças por categoria</h3><div id="br"></div>
+<h3>Pontos de atenção</h3><ul id="al"></ul>
+<h3>Últimas alterações</h3><div id="lo"></div>
+<p><small>As visitas ao site não são medidas aqui. Use o Google Search Console.</small></p>
+</section>
+<section data-s="p" hidden>
+<h2>Peças</h2>
+<form class="f" id="fm">
+<input id="f_n" placeholder="Nome da peça *" required>
+<select id="f_c" aria-label="Categoria"><option>Mobiliário</option><option>Antiguidades</option><option>Colecionismo</option></select>
+<input id="f_e" placeholder="Época / ano">
+<input id="f_m" placeholder="Medidas">
+<input id="f_k" placeholder="Estado de conservação">
+<input id="f_pr" placeholder="Preço em € (vazio = sob consulta)" inputmode="decimal">
+<select id="f_s" aria-label="Estado de venda"><option>Disponível</option><option>Reservada</option><option>Vendida</option></select>
+<textarea class="w" id="f_d" rows="3" placeholder="Descrição"></textarea>
+<label class="w">Foto da peça <input type="file" id="f_i" accept="image/*"></label>
+<img class="w" id="f_p" alt="Pré-visualização" hidden>
+<div class="w"><button class="b" id="f_b">Guardar peça</button> <button class="b" type="button" id="f_x">Limpar</button></div>
+<small class="w" id="ms" role="status"></small>
+</form>
+<h3>Todas as peças (<span id="cn"></span>)</h3>
+<div id="li"></div>
+</section>
+<section data-s="x" hidden>
+<h2>Circuito das peças</h2><div class="pipe" id="pp"></div>
+<p id="mx" role="status"></p>
+</section>
+</div>
+</main>
+<script>
+const O="arcadovale-cell",R="arcadovale-cell.github.io",BR="main",API="https://api.github.com/repos/"+O+"/"+R;
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+let tok=sessionStorage.getItem("tk")||"",DB,sha,img="",ed=null;
+const eur=v=>v?(isNaN(v)?v:Number(v).toLocaleString("pt-PT")+" €"):"Preço sob consulta";
+const b64=s=>{let b="";new TextEncoder().encode(s).forEach(x=>b+=String.fromCharCode(x));return btoa(b)};
+const say=(s,x,k)=>{const e=$(s);e.textContent=x;e.className=k===0?"er":k===1?"ok":""};
+function fail(x,c){
+  const s=x.status,m=x.message||"";
+  if(s===0)return "Sem ligação ao GitHub. Verifique a internet e tente outra vez.";
+  if(s===401)return "O código não é válido: está errado, expirou ou foi apagado. Crie um novo no GitHub (Settings → Developer settings → Fine-grained tokens) e entre outra vez.";
+  if(/rate limit/i.test(m))return "O GitHub pediu uma pausa por excesso de pedidos. Espere alguns minutos e tente outra vez.";
+  if(s===409||/sha/i.test(m))return "Outra alteração foi gravada entretanto (talvez noutro separador). Recarreguei os dados: repita a ação.";
+  if(s===403||(s===404&&c!=="login"))return "Sem permissão para gravar. No GitHub, abra o código e confirme: Resource owner = "+O+"; Repository access = Only select repositories → "+R+"; Contents = Read and write. Se a conta for uma organização, aprove o código em Pending requests. Depois use o botão “Testar permissão de gravação”.";
+  if(s===404)return "O GitHub não encontrou o repositório "+R+" com este código. Confirme que o código tem acesso a esse repositório (Repository access) e que o ficheiro pecas.json foi carregado.";
+  if(s===422)return "O GitHub recusou os dados enviados. Tente outra vez; se repetir, envie esta mensagem ao suporte: "+m;
+  return "Erro inesperado do GitHub ("+(s||"?")+"): "+m;
+}
+async function api(u,o){
+  let r;
+  try{r=await fetch(API+u,{...o,headers:{Authorization:"Bearer "+tok,Accept:"application/vnd.github+json","Content-Type":"application/json"}})}
+  catch(e){throw Object.assign(new Error("rede"),{status:0})}
+  const j=await r.json().catch(()=>({}));
+  if(!r.ok)throw Object.assign(new Error(j.message||String(r.status)),{status:r.status});
+  return j;
+}
+async function load(){
+  const f=await api("/contents/pecas.json?ref="+BR+"&t="+Date.now());
+  sha=f.sha;DB=JSON.parse(new TextDecoder().decode(Uint8Array.from(atob(f.content.replace(/\s/g,"")),c=>c.charCodeAt(0))));
+  DB.log=DB.log||[];
+}
+const commit=(path,content,m,s)=>api("/contents/"+path,{method:"PUT",body:JSON.stringify({message:m,content,branch:BR,...(s?{sha:s}:{})})});
+async function saveDB(m){
+  DB.log.unshift({t:new Date().toISOString(),m});DB.log.length=Math.min(DB.log.length,50);
+  const r=await commit("pecas.json",b64(JSON.stringify(DB)),m,sha);sha=r.content.sha;
+}
+$("#in").onclick=async()=>{
+  tok=$("#tk").value.trim()||tok;if(!tok)return;say("#lm","A verificar…",2);
+  try{await api("");await load();sessionStorage.setItem("tk",tok);start()}
+  catch(e){tok="";sessionStorage.removeItem("tk");say("#lm",fail(e,"login"),0)}
+};
+$("#out").onclick=()=>{sessionStorage.removeItem("tk");location.reload()};
+$("#tw").onclick=async()=>{
+  say("#tr","A testar…",2);
+  try{let s;try{s=(await api("/contents/admin-check.txt?ref="+BR+"&t="+Date.now())).sha}catch(e){if(e.status!==404)throw e}
+    await commit("admin-check.txt",b64("Teste de gravação: "+new Date().toISOString()),"Teste de permissão",s);
+    say("#tr","Tudo certo: este código pode gravar neste repositório.",1)}
+  catch(e){say("#tr",fail(e),0)}
+};
+function start(){
+  fetch("https://api.github.com/user",{headers:{Authorization:"Bearer "+tok}}).then(r=>r.json()).then(u=>{if(u.login){$("#who").textContent="Conta: "+u.login+(u.login!==O?" (diferente de "+O+")":"");$("#who").hidden=false}}).catch(()=>{});
+$("#lg").hidden=true;$("#ap").hidden=false;$("#nv").hidden=false;$("#out").hidden=false;tab("d")}
+function tab(t){
+  $$("[data-s]").forEach(s=>s.hidden=s.dataset.s!==t);
+  $$(".tb[data-t]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.t===t));
+  ({d:dash,p:list,x:proc})[t]();
+}
+$$(".tb[data-t]").forEach(b=>b.onclick=()=>tab(b.dataset.t));
+function dash(){
+  const P=DB.p,n=s=>P.filter(p=>p.s===s).length,cats=["Mobiliário","Antiguidades","Colecionismo"];
+  const val=P.filter(p=>p.s!=="Vendida"&&p.pr&&!isNaN(p.pr)).reduce((a,p)=>a+Number(p.pr),0);
+  const sp=P.filter(p=>!p.pr).length,sd=P.filter(p=>!p.d||p.d.length<20).length;
+  $("#kp").innerHTML=[["Peças",P.length],["Disponíveis",n("Disponível")],["Reservadas",n("Reservada")],["Vendidas",n("Vendida")],["Valor em stock (com preço)",eur(String(val))],["Sem preço",sp]].map(([a,b])=>"<div><b>"+b+"</b>"+a+"</div>").join("");
+  const cn=cats.map(c=>P.filter(p=>p.c===c).length),mx=Math.max(1,...cn);
+  $("#br").innerHTML=cats.map((c,i)=>'<div class="bar"><span style="width:8rem">'+c+'</span><i style="width:'+Math.round(cn[i]/mx*60)+'%"></i><b>'+cn[i]+"</b></div>").join("");
+  const al=[];if(sp)al.push(sp+" peça(s) sem preço: aparecem como “Preço sob consulta”.");if(sd)al.push(sd+" peça(s) com descrição curta ou vazia.");
+  $("#al").innerHTML=(al.length?al:["Tudo em ordem: todas as peças têm preço e descrição."]).map(a=>"<li>"+a+"</li>").join("");
+  const lo=$("#lo");lo.innerHTML="";
+  if(!DB.log.length)lo.textContent="Ainda sem registo de alterações.";
+  DB.log.slice(0,10).forEach(e=>{const d=document.createElement("div");d.textContent=new Date(e.t).toLocaleString("pt-PT")+" · "+e.m;lo.appendChild(d)});
+}
+function list(){
+  const l=$("#li");l.innerHTML="";$("#cn").textContent=DB.p.length;
+  DB.p.forEach(p=>{
+    const r=document.createElement("div");r.className="r";
+    r.innerHTML='<img alt=""><div><strong></strong><small></small></div><button class="b" type="button">Editar</button><button class="b" type="button">Eliminar</button>';
+    r.querySelector("img").src=p.img;r.querySelector("strong").textContent=p.n;
+    r.querySelector("small").textContent=[p.r,p.c,p.s,eur(p.pr)].join(" · ");
+    const [e,d]=r.querySelectorAll("button");
+    e.onclick=()=>{ed=p.id;img=p.img;$("#f_n").value=p.n;$("#f_c").value=p.c;$("#f_e").value=p.e||"";$("#f_m").value=p.m||"";$("#f_k").value=p.k||"";$("#f_pr").value=p.pr||"";$("#f_s").value=p.s||"Disponível";$("#f_d").value=p.d||"";$("#f_p").src=p.img;$("#f_p").hidden=false;say("#ms","A editar "+p.r+".",2);$("#fm").scrollIntoView({behavior:"smooth"})};
+    d.onclick=async()=>{if(!confirm("Eliminar “"+p.n+"”?"))return;
+      try{DB.p.splice(DB.p.indexOf(p),1);await saveDB("Eliminou "+p.n);list()}catch(x){say("#ms",fail(x),0);await load().catch(()=>{});list()}};
+    l.appendChild(r);
+  });
+}
+function reset(){ed=null;img="";$("#fm").reset();$("#f_p").hidden=true}
+$("#f_x").onclick=()=>{reset();say("#ms","",2)};
+$("#f_i").onchange=async e=>{
+  const f=e.target.files[0];if(!f)return;
+  try{const b=await createImageBitmap(f),s=Math.min(1,900/Math.max(b.width,b.height)),c=document.createElement("canvas");
+    c.width=Math.round(b.width*s);c.height=Math.round(b.height*s);c.getContext("2d").drawImage(b,0,0,c.width,c.height);
+    img=c.toDataURL("image/jpeg",.82);$("#f_p").src=img;$("#f_p").hidden=false}
+  catch(x){say("#ms","Não foi possível ler esta imagem. Tente outra foto (JPG ou PNG).",0)}
+};
+$("#fm").onsubmit=async e=>{
+  e.preventDefault();if(!img){say("#ms","Escolha uma foto da peça antes de guardar.",0);return}
+  say("#ms","A guardar… pode demorar alguns segundos.",2);
+  try{
+    let path=img;
+    if(img.startsWith("data:")){path="img/p"+Date.now()+".jpg";await commit(path,img.split(",")[1],"Foto: "+$("#f_n").value.trim())}
+    const o={n:$("#f_n").value.trim(),c:$("#f_c").value,e:$("#f_e").value.trim(),m:$("#f_m").value.trim(),k:$("#f_k").value.trim(),pr:$("#f_pr").value.replace(",",".").trim(),s:$("#f_s").value,d:$("#f_d").value.trim(),img:path};
+    if(ed)Object.assign(DB.p.find(p=>p.id===ed),o);
+    else{o.id="p"+Date.now();o.r="AV-"+String(++DB.seq).padStart(3,"0");DB.p.unshift(o)}
+    await saveDB((ed?"Editou ":"Adicionou ")+o.n);
+    reset();list();say("#ms","Guardado. O site público atualiza em 1 a 3 minutos.",1);
+  }catch(x){say("#ms",fail(x),0);await load().catch(()=>{});list()}
+};
+function proc(){
+  const S=["Disponível","Reservada","Vendida"],pp=$("#pp");pp.innerHTML="";
+  S.forEach((s,i)=>{
+    const col=document.createElement("div"),h=document.createElement("h3");h.textContent=s+" ("+DB.p.filter(p=>p.s===s).length+")";col.appendChild(h);
+    DB.p.filter(p=>p.s===s).forEach(p=>{
+      const c=document.createElement("div"),sp=document.createElement("span");c.className="pc";sp.textContent=(p.r||"")+" "+p.n;c.appendChild(sp);
+      [[-1,"◀"],[1,"▶"]].forEach(([d,l])=>{
+        const j=i+d;if(j<0||j>2)return;
+        const b=document.createElement("button");b.type="button";b.textContent=l;b.title="Mover para "+S[j];
+        b.onclick=async()=>{say("#mx","A guardar…",2);
+          try{p.s=S[j];await saveDB("Moveu "+p.n+" para "+S[j]);say("#mx","Guardado.",1);proc()}
+          catch(x){say("#mx",fail(x),0);await load().catch(()=>{});proc()}};
+        c.appendChild(b);
+      });
+      col.appendChild(c);
+    });
+    pp.appendChild(col);
+  });
+}
+if(tok){$("#tk").value=tok;$("#in").onclick()}
+</script>
+</body>
+</html>
