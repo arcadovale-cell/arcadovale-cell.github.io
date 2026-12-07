@@ -4,59 +4,55 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex,nofollow">
-<title>Administração · Arca do Vale</title>
+<title>Gestão · Arca do Vale</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600&family=Cormorant+Garamond:wght@400;500;600&display=swap">
 <style>
 :root{--e:#1e120b;--w:#3a2214;--g:#c9954a;--g2:#e2b66f;--p:#f3e6cf;--p2:#ead8b8;--i:#2b1a10;color-scheme:light}
 *{box-sizing:border-box}
 body{margin:0;background:var(--p);color:var(--i);font:1.1rem/1.5 "Cormorant Garamond",Georgia,serif}
-header{position:sticky;top:0;z-index:5;display:flex;flex-wrap:wrap;align-items:center;gap:.6rem 1.2rem;padding:.8rem 1.2rem;background:var(--e);color:#f6ead4}
-header strong{font-size:1.2rem;letter-spacing:.04em}
-header a{color:var(--g2)}
-nav{display:flex;gap:.4rem;flex-wrap:wrap;margin-inline:auto}
-button,input,select,textarea{font:inherit}
-button{cursor:pointer}
-.tb{padding:.3rem .9rem;border:1px solid var(--g);border-radius:99px;background:none;color:#f6ead4}
-.tb[aria-pressed=true]{background:var(--g);color:var(--e)}
-main{width:min(1050px,100% - 2rem);margin:1.5rem auto 4rem}
-h2,h3{margin:1.2rem 0 .6rem}
-.b{padding:.5rem 1.2rem;border:0;border-radius:6px;background:var(--w);color:#f6ead4}
-.f{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:.7rem;margin:1rem 0 2rem}
-.f input,.f select,.f textarea,.lg input{width:100%;padding:.55rem .8rem;border:1px solid var(--g);border-radius:6px;background:#fff8;color:inherit}
-.f .w{grid-column:1/-1}
-.f img{max-width:180px;border-radius:6px}
-.k{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:.8rem}
-.k div{background:var(--p2);border:1px solid #c9954a80;border-radius:8px;padding:.7rem 1rem}
-.k b{display:block;font-size:1.6rem}
-.r{display:flex;gap:1rem;align-items:center;padding:.6rem 0;border-bottom:1px solid #c9954a60}
-.r img{width:56px;height:56px;object-fit:cover;border-radius:6px}
-.r div{flex:1}.r small{display:block;opacity:.8}
-.bar{display:flex;align-items:center;gap:.7rem;margin:.3rem 0}
-.bar i{display:block;height:14px;background:var(--g);border-radius:4px}
-.pipe{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:1rem}
-.pipe>div{background:var(--p2);border-radius:8px;padding:.8rem}
-.pc{display:flex;gap:.5rem;align-items:center;margin:.4rem 0;padding:.5rem;border:1px solid #c9954a80;border-radius:6px;background:var(--p)}
-.pc span{flex:1}
-.pc button{border:1px solid var(--g);border-radius:6px;background:none}
-.lg{max-width:440px;margin:10vh auto;text-align:center}
+h1,h2,h3{font-family:Cinzel,Georgia,serif;font-weight:500;margin:1rem 0 .6rem}
+button,input,select,textarea{font:inherit}button{cursor:pointer}
 [hidden]{display:none!important}
-.er{color:#9c2b1c;font-weight:600}
-.ok{color:#2f6b2f}
-#who{color:var(--g2)}
+.er{color:#9c2b1c;font-weight:600}.ok{color:#2f6b2f}
+.b{padding:.5rem 1.2rem;border:0;border-radius:6px;background:var(--w);color:#f6ead4}
+.b.s{padding:.2rem .7rem;font-size:.95rem}
+.lg{max-width:520px;margin:8vh auto;padding:0 1rem;text-align:center}
+.lg input{width:100%;padding:.55rem .8rem;border:1px solid var(--g);border-radius:6px;background:#fff8}
+.app{display:grid;grid-template-columns:240px 1fr;min-height:100vh}
+aside{background:var(--e);color:#f6ead4;padding:1.2rem 1rem;position:sticky;top:0;height:100vh;display:flex;flex-direction:column;gap:1rem}
+.br strong{display:block;font:600 1.25rem Cinzel,serif;letter-spacing:.08em;color:var(--g2)}
+.br small{letter-spacing:.14em;font-size:.8rem;opacity:.8}
+nav{display:flex;flex-direction:column;gap:.2rem}
+nav button{text-align:left;padding:.5rem .8rem;border:0;border-radius:6px;background:none;color:#f6ead4}
+nav button[aria-current=page]{background:var(--g);color:var(--e);font-weight:600}
+.ft{margin-top:auto;display:flex;flex-direction:column;gap:.5rem;align-items:flex-start}.ft a{color:var(--g2)}
+main{padding:1.2rem 1.6rem 4rem;min-width:0}
+.k{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:.8rem;margin:.6rem 0 1rem}
+.k div{background:var(--p2);border:1px solid #c9954a80;border-radius:8px;padding:.7rem 1rem}
+.k b{display:block;font:500 1.55rem Cinzel,serif}.k small{display:block;opacity:.75}
+.bar{display:flex;flex-wrap:wrap;gap:.5rem;align-items:center;margin:.6rem 0}
+.bar button.on{background:var(--g);color:var(--e)}
+.bar button,.bar input,.bar select{padding:.35rem .9rem;border:1px solid var(--g);border-radius:99px;background:none;color:inherit}
+.tw{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:1rem}
+th,td{padding:.45rem .6rem;border-bottom:1px solid #c9954a60;text-align:left;white-space:nowrap}
+th{font:500 .85rem Cinzel,serif;letter-spacing:.04em}
+td img{width:44px;height:44px;object-fit:cover;border-radius:6px;display:block}
+.ac{display:flex;gap:.4rem}
+.c2{display:grid;grid-template-columns:1.4fr 1fr;gap:1.2rem}
+svg{width:100%;height:auto;color:var(--i)}
+dialog{border:1px solid var(--g);border-radius:10px;background:var(--p);color:var(--i);max-width:min(760px,94vw);max-height:92vh;overflow:auto}
+dialog::backdrop{background:#0f0803b0}
+.f{display:grid;gap:.7rem}.fg{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:.7rem}
+.f label{display:block;font-size:.95rem}.f .w{grid-column:1/-1}
+.f input,.f select,.f textarea{width:100%;padding:.5rem .7rem;border:1px solid var(--g);border-radius:6px;background:#fff8;color:inherit}
+.th{display:flex;gap:.5rem;flex-wrap:wrap}.th span{position:relative}
+.th img{width:72px;height:72px;object-fit:cover;border-radius:6px}
+.th button{position:absolute;top:-6px;right:-6px;border:0;border-radius:50%;background:#9c2b1c;color:#fff;width:20px;height:20px;line-height:1}
+@media (max-width:860px){.app{grid-template-columns:1fr}aside{position:static;height:auto}nav{flex-direction:row;flex-wrap:wrap}.c2{grid-template-columns:1fr}main{padding:1rem}}
 </style>
 </head>
 <body>
-<header>
-<strong>Arca do Vale · Administração</strong>
-<nav id="nv" hidden>
-<button class="tb" data-t="d" aria-pressed="true">Painel</button>
-<button class="tb" data-t="p" aria-pressed="false">Peças</button>
-<button class="tb" data-t="x" aria-pressed="false">Processos</button>
-</nav>
-<small id="who" hidden></small>
-<a href="./">Ver site</a>
-<button class="tb" id="out" hidden>Sair</button>
-</header>
-<main>
 <section id="lg" class="lg">
 <h1>Acesso do administrador</h1>
 <p>Cole o código de acesso (token) do GitHub. Fica só neste separador e apaga-se ao fechá-lo.</p>
@@ -64,167 +60,238 @@ h2,h3{margin:1.2rem 0 .6rem}
 <p><button class="b" id="in">Entrar</button></p>
 <p id="lm" role="status"></p>
 </section>
-<div id="ap" hidden>
-<section data-s="d">
-<h2>Visão geral</h2>
-<p><button class="b" id="tw" type="button">Testar permissão de gravação</button> <span id="tr" role="status"></span></p><div class="k" id="kp"></div>
-<h3>Peças por categoria</h3><div id="br"></div>
-<h3>Pontos de atenção</h3><ul id="al"></ul>
-<h3>Últimas alterações</h3><div id="lo"></div>
-<p><small>As visitas ao site não são medidas aqui. Use o Google Search Console.</small></p>
+<section id="su" class="lg" hidden>
+<h2>Falta um passo: repositório privado</h2>
+<p>Os valores de compra, vendas e clientes ficam num repositório <strong>privado</strong>, que só o administrador vê. No GitHub: <strong>+ → New repository</strong>, nome <strong>arcadovale-dados</strong>, escolha <strong>Private</strong> e crie.</p>
+<p>Depois abra o seu código (Settings → Developer settings → Fine-grained tokens), em <strong>Repository access</strong> acrescente <strong>arcadovale-dados</strong> e mantenha <strong>Contents: Read and write</strong>.</p>
+<p><button class="b" id="su_b">Já fiz, tentar de novo</button></p>
 </section>
-<section data-s="p" hidden>
-<h2>Peças</h2>
-<form class="f" id="fm">
-<input id="f_n" placeholder="Nome da peça *" required>
-<select id="f_c" aria-label="Categoria"><option>Mobiliário</option><option>Antiguidades</option><option>Colecionismo</option></select>
-<input id="f_e" placeholder="Época / ano">
-<input id="f_m" placeholder="Medidas">
-<input id="f_k" placeholder="Estado de conservação">
-<input id="f_pr" placeholder="Preço em € (vazio = sob consulta)" inputmode="decimal">
-<select id="f_s" aria-label="Estado de venda"><option>Disponível</option><option>Reservada</option><option>Vendida</option></select>
-<textarea class="w" id="f_d" rows="3" placeholder="Descrição"></textarea>
-<label class="w">Foto da peça <input type="file" id="f_i" accept="image/*"></label>
-<img class="w" id="f_p" alt="Pré-visualização" hidden>
-<div class="w"><button class="b" id="f_b">Guardar peça</button> <button class="b" type="button" id="f_x">Limpar</button></div>
-<small class="w" id="ms" role="status"></small>
-</form>
-<h3>Todas as peças (<span id="cn"></span>)</h3>
-<div id="li"></div>
+<section id="mg" class="lg" hidden>
+<h2>Primeira configuração</h2>
+<p>Vou copiar as peças que já estão no site para a base privada, com os mesmos estados e fotografias. Nada é apagado.</p>
+<p><button class="b" id="mg_b">Migrar as peças atuais</button></p>
+<p id="mg_m" role="status"></p>
 </section>
-<section data-s="x" hidden>
-<h2>Circuito das peças</h2><div class="pipe" id="pp"></div>
-<p id="mx" role="status"></p>
-</section>
+
+<div id="ap" class="app" hidden>
+<aside>
+<div class="br"><strong>ARCA DO VALE</strong><small>GESTÃO ADMINISTRATIVA</small></div>
+<nav id="nv" aria-label="Menu"></nav>
+<div class="ft"><small id="who"></small><a href="./">Ver site</a><button class="b s" id="out">Sair</button></div>
+</aside>
+<main><p id="gm" role="status"></p><div id="vw"></div></main>
 </div>
-</main>
+
+<dialog id="df"><form id="fm" class="f">
+<h3 id="ft" class="w">Nova peça</h3>
+<div id="ff" class="fg"></div>
+<label class="w">Fotografias (a primeira é a principal)<input type="file" id="f_i" accept="image/*" multiple></label>
+<div id="th" class="th w"></div>
+<div class="w"><button class="b">Guardar peça</button> <button class="b" type="button" id="fc">Cancelar</button></div>
+<small id="ms" class="w" role="status"></small>
+</form></dialog>
+
+<dialog id="dv"><div class="f">
+<h3 id="v_t">Registar venda</h3>
+<label>Preço de venda efetivo (€)<input id="v_pv" inputmode="decimal"></label>
+<label>Data da venda<input id="v_dv" type="date"></label>
+<label>Custos adicionais (€): transporte, reparações, comissões<input id="v_cu" inputmode="decimal"></label>
+<div><button class="b" id="v_ok">Confirmar venda</button> <button class="b" id="v_x" type="button">Cancelar</button></div>
+<small id="v_m" role="status"></small>
+</div></dialog>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
 <script>
-const O="arcadovale-cell",R="arcadovale-cell.github.io",BR="main",API="https://api.github.com/repos/"+O+"/"+R;
-const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
-let tok=sessionStorage.getItem("tk")||"",DB,sha,img="",ed=null;
-const eur=v=>v?(isNaN(v)?v:Number(v).toLocaleString("pt-PT")+" €"):"Preço sob consulta";
+const OWN="arcadovale-cell",PUB="arcadovale-cell.github.io",PRV="arcadovale-dados",BR="main";
+const CATS=["Mobiliário","Antiguidades","Colecionismo"],STS=["Disponível","Reservada","Retirada"];
+const MES=["Janeiro","Fevereiro","Março","Abril","Maio","Junho","Julho","Agosto","Setembro","Outubro","Novembro","Dezembro"];
+const $=s=>document.querySelector(s);
+let tok=sessionStorage.getItem("tk")||"",INV,OPS,ed=null,IM=[],SP=null,tabNow="d",PER,last={},sh={};
+const IF={q:"",s:"",c:""};
+const num=v=>{const n=parseFloat(String(v==null?"":v).replace(",","."));return isNaN(n)?0:n};
+const eur=v=>Number(v||0).toLocaleString("pt-PT",{maximumFractionDigits:2})+" €";
+const sum=(a,f)=>a.reduce((s,x)=>s+f(x),0);
+const today=()=>{const t=new Date();return t.getFullYear()+"-"+String(t.getMonth()+1).padStart(2,"0")+"-"+String(t.getDate()).padStart(2,"0")};
+const D=s=>{const[y,m,d]=String(s).split("-").map(Number);return new Date(y,m-1,d)};
 const b64=s=>{let b="";new TextEncoder().encode(s).forEach(x=>b+=String.fromCharCode(x));return btoa(b)};
-const say=(s,x,k)=>{const e=$(s);e.textContent=x;e.className=k===0?"er":k===1?"ok":""};
-function fail(x,c){
-  const s=x.status,m=x.message||"";
-  if(s===0)return "Sem ligação ao GitHub. Verifique a internet e tente outra vez.";
-  if(s===401)return "O código não é válido: está errado, expirou ou foi apagado. Crie um novo no GitHub (Settings → Developer settings → Fine-grained tokens) e entre outra vez.";
-  if(/rate limit/i.test(m))return "O GitHub pediu uma pausa por excesso de pedidos. Espere alguns minutos e tente outra vez.";
-  if(s===409||/sha/i.test(m))return "Outra alteração foi gravada entretanto (talvez noutro separador). Recarreguei os dados: repita a ação.";
-  if(s===403||(s===404&&c!=="login"))return "Sem permissão para gravar. No GitHub, abra o código e confirme: Resource owner = "+O+"; Repository access = Only select repositories → "+R+"; Contents = Read and write. Se a conta for uma organização, aprove o código em Pending requests. Depois use o botão “Testar permissão de gravação”.";
-  if(s===404)return "O GitHub não encontrou o repositório "+R+" com este código. Confirme que o código tem acesso a esse repositório (Repository access) e que o ficheiro pecas.json foi carregado.";
-  if(s===422)return "O GitHub recusou os dados enviados. Tente outra vez; se repetir, envie esta mensagem ao suporte: "+m;
-  return "Erro inesperado do GitHub ("+(s||"?")+"): "+m;
-}
-async function api(u,o){
-  let r;
-  try{r=await fetch(API+u,{...o,headers:{Authorization:"Bearer "+tok,Accept:"application/vnd.github+json","Content-Type":"application/json"}})}
-  catch(e){throw Object.assign(new Error("rede"),{status:0})}
-  const j=await r.json().catch(()=>({}));
-  if(!r.ok)throw Object.assign(new Error(j.message||String(r.status)),{status:r.status});
-  return j;
-}
-async function load(){
-  const f=await api("/contents/pecas.json?ref="+BR+"&t="+Date.now());
-  sha=f.sha;DB=JSON.parse(new TextDecoder().decode(Uint8Array.from(atob(f.content.replace(/\s/g,"")),c=>c.charCodeAt(0))));
-  DB.log=DB.log||[];
-}
-const commit=(path,content,m,s)=>api("/contents/"+path,{method:"PUT",body:JSON.stringify({message:m,content,branch:BR,...(s?{sha:s}:{})})});
-async function saveDB(m){
-  DB.log.unshift({t:new Date().toISOString(),m});DB.log.length=Math.min(DB.log.length,50);
-  const r=await commit("pecas.json",b64(JSON.stringify(DB)),m,sha);sha=r.content.sha;
-}
-$("#in").onclick=async()=>{
-  tok=$("#tk").value.trim()||tok;if(!tok)return;say("#lm","A verificar…",2);
-  try{await api("");await load();sessionStorage.setItem("tk",tok);start()}
-  catch(e){tok="";sessionStorage.removeItem("tk");say("#lm",fail(e,"login"),0)}
-};
+const say=(s,t,k)=>{const e=$(s);e.textContent=t;e.className=k===0?"er":k===1?"ok":""};
+function fail(x){const s=x.status,m=x.message||"",rp=x.repo||"";
+ if(s===0)return "Sem ligação ao GitHub. Verifique a internet e tente outra vez.";
+ if(s===401)return "O código não é válido: está errado, expirou ou foi apagado. Crie um novo no GitHub e entre outra vez.";
+ if(/rate limit/i.test(m))return "O GitHub pediu uma pausa por excesso de pedidos. Espere alguns minutos.";
+ if(s===409||/sha/i.test(m))return "Outra alteração foi gravada entretanto. Recarreguei os dados: repita a ação.";
+ if(s===403||s===404)return "Sem acesso ao repositório "+rp+". No GitHub, abra o código e confirme: Repository access inclui "+PUB+" e "+PRV+", e Contents = Read and write.";
+ if(s===422)return "O GitHub recusou os dados enviados: "+m;
+ return "Erro inesperado do GitHub ("+(s||"?")+"): "+m}
+async function api(repo,u,o){let r;
+ try{r=await fetch("https://api.github.com/repos/"+OWN+"/"+repo+u,{...o,headers:{Authorization:"Bearer "+tok,Accept:"application/vnd.github+json","Content-Type":"application/json"}})}
+ catch(e){throw Object.assign(new Error("rede"),{status:0,repo})}
+ const j=await r.json().catch(()=>({}));
+ if(!r.ok)throw Object.assign(new Error(j.message||String(r.status)),{status:r.status,repo});return j}
+async function rd(repo,path){const f=await api(repo,"/contents/"+path+"?ref="+BR+"&t="+Date.now());
+ sh[repo+path]=f.sha;const o=JSON.parse(new TextDecoder().decode(Uint8Array.from(atob(f.content.replace(/\s/g,"")),c=>c.charCodeAt(0))));last[repo+path]=JSON.stringify(o);return o}
+async function wr(repo,path,c64,msg){const k=repo+path;
+ const r=await api(repo,"/contents/"+path,{method:"PUT",body:JSON.stringify({message:msg,content:c64,branch:BR,...(sh[k]?{sha:sh[k]}:{})})});sh[k]=r.content.sha;return r}
+async function put(repo,path,obj,msg){const s=JSON.stringify(obj);if(last[repo+path]===s)return;await wr(repo,path,b64(s),msg);last[repo+path]=s}
+const toPub=p=>({id:p.id,r:p.r,n:p.n,c:p.c,e:p.e,m:p.m,mt:p.mt,k:p.k,d:p.d,pr:p.pr,s:p.s,img:(p.imgs||[])[0]||"",imgs:p.imgs||[]});
+async function persist(msg){
+ await put(PRV,"inventario.json",INV,msg);await put(PRV,"operacoes.json",OPS,msg);
+ await put(PUB,"pecas.json",{seq:INV.seq,p:INV.p.filter(p=>p.s!=="Retirada").map(toPub)},msg)}
+async function loadAll(){
+ try{INV=await rd(PRV,"inventario.json")}catch(e){if(e.status===404)INV=null;else throw e}
+ try{OPS=await rd(PRV,"operacoes.json")}catch(e){if(e.status===404)OPS={log:[],vendas:[]};else throw e}
+ if(OPS){OPS.log=OPS.log||[];OPS.vendas=OPS.vendas||[]}
+ try{await rd(PUB,"pecas.json")}catch(e){if(e.status!==404)throw e}}
+async function run(fn){say("#gm","A guardar… pode demorar alguns segundos.",2);
+ try{await fn();say("#gm","Guardado. O site público atualiza em 1 a 3 minutos.",1)}
+ catch(e){say("#gm",fail(e),0);await loadAll().catch(()=>{})}
+ show(tabNow)}
+const lg=(k,p,v)=>{OPS.log.unshift({t:new Date().toISOString(),k,r:p.r,n:p.n,v:v||""});OPS.log.length=Math.min(OPS.log.length,500)};
+
+/* acesso */
+async function enter(){
+ tok=$("#tk").value.trim()||tok;if(!tok)return;say("#lm","A verificar…",2);
+ try{await api(PUB,"")}catch(e){tok="";sessionStorage.removeItem("tk");say("#lm",fail(e),0);return}
+ sessionStorage.setItem("tk",tok);$("#lg").hidden=true;
+ try{await api(PRV,"")}catch(e){$("#su").hidden=false;return}
+ $("#su").hidden=true;
+ try{await loadAll()}catch(e){$("#lg").hidden=false;say("#lm",fail(e),0);return}
+ if(!INV){$("#mg").hidden=false;return}
+ start()}
+$("#in").onclick=enter;$("#su_b").onclick=enter;
 $("#out").onclick=()=>{sessionStorage.removeItem("tk");location.reload()};
-$("#tw").onclick=async()=>{
-  say("#tr","A testar…",2);
-  try{let s;try{s=(await api("/contents/admin-check.txt?ref="+BR+"&t="+Date.now())).sha}catch(e){if(e.status!==404)throw e}
-    await commit("admin-check.txt",b64("Teste de gravação: "+new Date().toISOString()),"Teste de permissão",s);
-    say("#tr","Tudo certo: este código pode gravar neste repositório.",1)}
-  catch(e){say("#tr",fail(e),0)}
-};
-function start(){
-  fetch("https://api.github.com/user",{headers:{Authorization:"Bearer "+tok}}).then(r=>r.json()).then(u=>{if(u.login){$("#who").textContent="Conta: "+u.login+(u.login!==O?" (diferente de "+O+")":"");$("#who").hidden=false}}).catch(()=>{});
-$("#lg").hidden=true;$("#ap").hidden=false;$("#nv").hidden=false;$("#out").hidden=false;tab("d")}
-function tab(t){
-  $$("[data-s]").forEach(s=>s.hidden=s.dataset.s!==t);
-  $$(".tb[data-t]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.t===t));
-  ({d:dash,p:list,x:proc})[t]();
-}
-$$(".tb[data-t]").forEach(b=>b.onclick=()=>tab(b.dataset.t));
-function dash(){
-  const P=DB.p,n=s=>P.filter(p=>p.s===s).length,cats=["Mobiliário","Antiguidades","Colecionismo"];
-  const val=P.filter(p=>p.s!=="Vendida"&&p.pr&&!isNaN(p.pr)).reduce((a,p)=>a+Number(p.pr),0);
-  const sp=P.filter(p=>!p.pr).length,sd=P.filter(p=>!p.d||p.d.length<20).length;
-  $("#kp").innerHTML=[["Peças",P.length],["Disponíveis",n("Disponível")],["Reservadas",n("Reservada")],["Vendidas",n("Vendida")],["Valor em stock (com preço)",eur(String(val))],["Sem preço",sp]].map(([a,b])=>"<div><b>"+b+"</b>"+a+"</div>").join("");
-  const cn=cats.map(c=>P.filter(p=>p.c===c).length),mx=Math.max(1,...cn);
-  $("#br").innerHTML=cats.map((c,i)=>'<div class="bar"><span style="width:8rem">'+c+'</span><i style="width:'+Math.round(cn[i]/mx*60)+'%"></i><b>'+cn[i]+"</b></div>").join("");
-  const al=[];if(sp)al.push(sp+" peça(s) sem preço: aparecem como “Preço sob consulta”.");if(sd)al.push(sd+" peça(s) com descrição curta ou vazia.");
-  $("#al").innerHTML=(al.length?al:["Tudo em ordem: todas as peças têm preço e descrição."]).map(a=>"<li>"+a+"</li>").join("");
-  const lo=$("#lo");lo.innerHTML="";
-  if(!DB.log.length)lo.textContent="Ainda sem registo de alterações.";
-  DB.log.slice(0,10).forEach(e=>{const d=document.createElement("div");d.textContent=new Date(e.t).toLocaleString("pt-PT")+" · "+e.m;lo.appendChild(d)});
-}
-function list(){
-  const l=$("#li");l.innerHTML="";$("#cn").textContent=DB.p.length;
-  DB.p.forEach(p=>{
-    const r=document.createElement("div");r.className="r";
-    r.innerHTML='<img alt=""><div><strong></strong><small></small></div><button class="b" type="button">Editar</button><button class="b" type="button">Eliminar</button>';
-    r.querySelector("img").src=p.img;r.querySelector("strong").textContent=p.n;
-    r.querySelector("small").textContent=[p.r,p.c,p.s,eur(p.pr)].join(" · ");
-    const [e,d]=r.querySelectorAll("button");
-    e.onclick=()=>{ed=p.id;img=p.img;$("#f_n").value=p.n;$("#f_c").value=p.c;$("#f_e").value=p.e||"";$("#f_m").value=p.m||"";$("#f_k").value=p.k||"";$("#f_pr").value=p.pr||"";$("#f_s").value=p.s||"Disponível";$("#f_d").value=p.d||"";$("#f_p").src=p.img;$("#f_p").hidden=false;say("#ms","A editar "+p.r+".",2);$("#fm").scrollIntoView({behavior:"smooth"})};
-    d.onclick=async()=>{if(!confirm("Eliminar “"+p.n+"”?"))return;
-      try{DB.p.splice(DB.p.indexOf(p),1);await saveDB("Eliminou "+p.n);list()}catch(x){say("#ms",fail(x),0);await load().catch(()=>{});list()}};
-    l.appendChild(r);
-  });
-}
-function reset(){ed=null;img="";$("#fm").reset();$("#f_p").hidden=true}
-$("#f_x").onclick=()=>{reset();say("#ms","",2)};
-$("#f_i").onchange=async e=>{
-  const f=e.target.files[0];if(!f)return;
-  try{const b=await createImageBitmap(f),s=Math.min(1,900/Math.max(b.width,b.height)),c=document.createElement("canvas");
-    c.width=Math.round(b.width*s);c.height=Math.round(b.height*s);c.getContext("2d").drawImage(b,0,0,c.width,c.height);
-    img=c.toDataURL("image/jpeg",.82);$("#f_p").src=img;$("#f_p").hidden=false}
-  catch(x){say("#ms","Não foi possível ler esta imagem. Tente outra foto (JPG ou PNG).",0)}
-};
-$("#fm").onsubmit=async e=>{
-  e.preventDefault();if(!img){say("#ms","Escolha uma foto da peça antes de guardar.",0);return}
-  say("#ms","A guardar… pode demorar alguns segundos.",2);
-  try{
-    let path=img;
-    if(img.startsWith("data:")){path="img/p"+Date.now()+".jpg";await commit(path,img.split(",")[1],"Foto: "+$("#f_n").value.trim())}
-    const o={n:$("#f_n").value.trim(),c:$("#f_c").value,e:$("#f_e").value.trim(),m:$("#f_m").value.trim(),k:$("#f_k").value.trim(),pr:$("#f_pr").value.replace(",",".").trim(),s:$("#f_s").value,d:$("#f_d").value.trim(),img:path};
-    if(ed)Object.assign(DB.p.find(p=>p.id===ed),o);
-    else{o.id="p"+Date.now();o.r="AV-"+String(++DB.seq).padStart(3,"0");DB.p.unshift(o)}
-    await saveDB((ed?"Editou ":"Adicionou ")+o.n);
-    reset();list();say("#ms","Guardado. O site público atualiza em 1 a 3 minutos.",1);
-  }catch(x){say("#ms",fail(x),0);await load().catch(()=>{});list()}
-};
-function proc(){
-  const S=["Disponível","Reservada","Vendida"],pp=$("#pp");pp.innerHTML="";
-  S.forEach((s,i)=>{
-    const col=document.createElement("div"),h=document.createElement("h3");h.textContent=s+" ("+DB.p.filter(p=>p.s===s).length+")";col.appendChild(h);
-    DB.p.filter(p=>p.s===s).forEach(p=>{
-      const c=document.createElement("div"),sp=document.createElement("span");c.className="pc";sp.textContent=(p.r||"")+" "+p.n;c.appendChild(sp);
-      [[-1,"◀"],[1,"▶"]].forEach(([d,l])=>{
-        const j=i+d;if(j<0||j>2)return;
-        const b=document.createElement("button");b.type="button";b.textContent=l;b.title="Mover para "+S[j];
-        b.onclick=async()=>{say("#mx","A guardar…",2);
-          try{p.s=S[j];await saveDB("Moveu "+p.n+" para "+S[j]);say("#mx","Guardado.",1);proc()}
-          catch(x){say("#mx",fail(x),0);await load().catch(()=>{});proc()}};
-        c.appendChild(b);
-      });
-      col.appendChild(c);
-    });
-    pp.appendChild(col);
-  });
-}
-if(tok){$("#tk").value=tok;$("#in").onclick()}
+$("#mg_b").onclick=async()=>{say("#mg_m","A migrar…",2);
+ try{const old=await rd(PUB,"pecas.json");
+  INV={seq:old.seq||old.p.length,p:old.p.map(p=>({id:p.id,r:p.r,n:p.n,c:p.c,e:p.e||"",mt:"",m:p.m||"",k:p.k||"",d:p.d||"",h:"",pa:"",pr:p.pr||"",cu:"",di:"",loc:"",s:p.s||"Disponível",rp:"",imgs:p.img?[p.img]:[]}))};
+  OPS={log:[],vendas:[]};OPS.log.unshift({t:new Date().toISOString(),k:"migração",r:"",n:INV.p.length+" peças",v:""});
+  await persist("Migração inicial");$("#mg").hidden=true;start()}
+ catch(e){say("#mg_m",fail(e),0)}};
+function start(){PER={t:"m",y:new Date().getFullYear(),i:new Date().getMonth()};$("#ap").hidden=false;
+ fetch("https://api.github.com/user",{headers:{Authorization:"Bearer "+tok}}).then(r=>r.json()).then(u=>{if(u.login)$("#who").textContent="Conta: "+u.login}).catch(()=>{});
+ show("d")}
+const TABS=[["d","Painel geral"],["i","Inventário e peças"],["c","Compras"],["v","Vendas"],["r","Reservas"],["x","Relatórios"],["s","Configurações"]];
+function show(t){tabNow=t;
+ $("#nv").innerHTML="";TABS.forEach(([k,l])=>{const b=document.createElement("button");b.textContent=l;if(k===t)b.setAttribute("aria-current","page");b.onclick=()=>{say("#gm","",2);show(k)};$("#nv").appendChild(b)});
+ ({d:vDash,i:vInv,c:vCom,v:vVen,r:vRes,x:vRel,s:vSet})[t]()}
+
+/* utilitários de interface */
+const el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
+const btn=(t,f)=>{const b=el("button","b s",t);b.type="button";b.onclick=f;return b};
+const acts=(...a)=>{const s=el("span","ac");a.forEach(x=>s.appendChild(x));return s};
+function tbl(cols,rows,box){const t=el("table"),h=el("tr");cols.forEach(c=>h.appendChild(el("th",0,c)));const th=el("thead");th.appendChild(h);t.appendChild(th);
+ const b=el("tbody");rows.forEach(r=>{const tr=el("tr");r.forEach(c=>{const td=el("td");if(c instanceof Node)td.appendChild(c);else td.textContent=c;tr.appendChild(td)});b.appendChild(tr)});
+ t.appendChild(b);const w=el("div","tw");w.appendChild(t);box.appendChild(w);if(!rows.length)box.appendChild(el("p",0,"Sem registos."))}
+const view=h=>{const v=$("#vw");v.innerHTML=h;return v};
+const kp=a=>"<div class='k'>"+a.map(([t,v,s])=>"<div><small>"+t+"</small><b>"+v+"</b>"+(s?"<small>"+s+"</small>":"")+"</div>").join("")+"</div>";
+
+/* períodos e estatísticas */
+const bnd=P=>P.t==="m"?[new Date(P.y,P.i,1),new Date(P.y,P.i+1,1)]:P.t==="t"?[new Date(P.y,P.i*3,1),new Date(P.y,P.i*3+3,1)]:[new Date(P.y,0,1),new Date(P.y+1,0,1)];
+function shift(P,d){const q={...P};if(q.t==="a")q.y+=d;else{const n=q.t==="m"?12:4;q.i+=d;while(q.i<0){q.i+=n;q.y--}while(q.i>=n){q.i-=n;q.y++}}return q}
+const lab=P=>P.t==="m"?MES[P.i]+" "+P.y:P.t==="t"?(P.i+1)+"º trimestre "+P.y:"Ano "+P.y;
+function stats(P){const[a,b]=bnd(P),V=OPS.vendas.filter(v=>{const x=D(v.dv);return x>=a&&x<b});
+ const C=INV.p.filter(p=>{if(!p.di)return false;const x=D(p.di);return x>=a&&x<b});
+ const vendas=sum(V,v=>v.pv),lucro=sum(V,v=>v.pv-v.pa-v.cu);
+ return{V,n:V.length,vendas,lucro,margem:vendas?lucro/vendas*100:0,compras:sum(C,p=>num(p.pa)),entradas:C.length,ticket:V.length?vendas/V.length:0}}
+const dl=(c,p)=>p?((c>=p?"▲ ":"▼ ")+Math.abs((c-p)/Math.abs(p)*100).toFixed(0)+"% vs período anterior"):"sem período anterior para comparar";
+function chart(){const n=new Date(),ms=[];for(let k=11;k>=0;k--){const d=new Date(n.getFullYear(),n.getMonth()-k,1);ms.push({y:d.getFullYear(),m:d.getMonth(),l:MES[d.getMonth()].slice(0,3),v:0,u:0})}
+ OPS.vendas.forEach(v=>{const x=D(v.dv);ms.forEach(m=>{if(x.getFullYear()===m.y&&x.getMonth()===m.m){m.v+=v.pv;m.u+=v.pv-v.pa-v.cu}})});
+ const mx=Math.max(1,...ms.map(m=>m.v)),H=170;
+ return '<svg viewBox="0 0 600 '+(H+28)+'" role="img" aria-label="Vendas dos últimos 12 meses">'+ms.map((m,i)=>{const h=Math.round(m.v/mx*H),x=i*50+8;
+  return '<rect x="'+x+'" y="'+(H-h)+'" width="34" height="'+Math.max(h,1)+'" rx="3" fill="#c9954a"><title>'+m.l+" "+m.y+": vendas "+eur(m.v)+", lucro "+eur(m.u)+'</title></rect><text x="'+(x+17)+'" y="'+(H+18)+'" text-anchor="middle" font-size="12" fill="currentColor">'+m.l+"</text>"}).join("")+"</svg>"}
+
+/* painel geral */
+function vDash(){const P=PER,S=stats(P),Q=stats(shift(P,-1));
+ const em=INV.p.filter(p=>p.s==="Disponível"||p.s==="Reservada"),dis=INV.p.filter(p=>p.s==="Disponível");
+ const v=view("<h2>Painel geral</h2><div class='bar' id='pb'></div>");
+ const pb=$("#pb");[["m","Mês"],["t","Trimestre"],["a","Ano"]].forEach(([t,l])=>{const b=el("button",P.t===t?"on":"",l);b.onclick=()=>{const n=new Date();PER={t,y:n.getFullYear(),i:t==="m"?n.getMonth():t==="t"?Math.floor(n.getMonth()/3):0};vDash()};pb.appendChild(b)});
+ const pv=el("button",0,"◀"),nx=el("button",0,"▶");pv.onclick=()=>{PER=shift(P,-1);vDash()};nx.onclick=()=>{PER=shift(P,1);vDash()};
+ pb.append(pv,el("strong",0,lab(P)),nx);
+ v.insertAdjacentHTML("beforeend",kp([["Vendas",eur(S.vendas),dl(S.vendas,Q.vendas)],["Lucro",eur(S.lucro),dl(S.lucro,Q.lucro)],["Margem",S.margem.toFixed(1)+" %","lucro ÷ vendas"],["Peças vendidas",S.n,dl(S.n,Q.n)],["Compras (aquisição)",eur(S.compras),S.entradas+" entradas"],["Valor médio de venda",eur(S.ticket),""]]));
+ v.insertAdjacentHTML("beforeend",kp([["Peças em inventário",em.length,""],["Disponíveis",dis.length,""],["Reservadas",INV.p.filter(p=>p.s==="Reservada").length,""],["Valor de stock (anunciado)",eur(sum(em,p=>num(p.pr))),"não é faturação nem lucro"],["Custo do stock",eur(sum(em,p=>num(p.pa))),""],["Sem preço",INV.p.filter(p=>p.s!=="Retirada"&&!num(p.pr)).length,""]]));
+ v.insertAdjacentHTML("beforeend","<div class='c2'><div><h3>Evolução das vendas (12 meses)</h3>"+chart()+"</div><div id='ct'><h3>Categorias no período</h3></div></div><h3>Peças há mais tempo em stock</h3><div id='sp'></div><h3>Pontos de atenção</h3><ul id='al'></ul>");
+ const cats=CATS.map(c=>{const x=S.V.filter(s=>s.c===c);return[c,x.length,eur(sum(x,s=>s.pv)),eur(sum(x,s=>s.pv-s.pa-s.cu))]});
+ tbl(["Categoria","Vendas","Faturação","Lucro"],cats,$("#ct"));
+ const now=new Date(),old=dis.filter(p=>p.di).map(p=>({p,d:Math.floor((now-D(p.di))/864e5)})).sort((a,b)=>b.d-a.d).slice(0,5);
+ tbl(["Ref.","Peça","Dias em stock","Anunciado"],old.map(o=>[o.p.r,o.p.n,String(o.d),o.p.pr?eur(num(o.p.pr)):"—"]),$("#sp"));
+ const al=[],cnt=(f)=>INV.p.filter(f).length,act=p=>p.s!=="Retirada";
+ const n1=cnt(p=>act(p)&&!num(p.pr)),n2=cnt(p=>act(p)&&!(p.imgs||[]).length),n3=cnt(p=>act(p)&&!num(p.pa)),n4=cnt(p=>p.s==="Reservada"&&p.rp&&D(p.rp)<D(today())),n5=cnt(p=>p.s==="Vendida"&&!OPS.vendas.some(x=>x.pid===p.id)),n6=old.filter(o=>o.d>180).length;
+ if(n1)al.push(n1+" peça(s) sem preço anunciado.");if(n2)al.push(n2+" peça(s) sem fotografia.");if(n3)al.push(n3+" peça(s) sem preço de aquisição: o lucro fica incompleto.");
+ if(n4)al.push(n4+" reserva(s) com o prazo ultrapassado.");if(n5)al.push(n5+" peça(s) vendida(s) sem registo de venda (use “Registar venda” em Vendas).");if(n6)al.push(n6+" peça(s) há mais de 180 dias em stock.");
+ if(!al.length)al.push("Tudo em ordem.");al.forEach(a=>$("#al").appendChild(el("li",0,a)))}
+
+/* inventário */
+function vInv(){const v=view("<h2>Inventário e peças</h2><div class='bar' id='ib'></div><div id='it'></div>");
+ const q=el("input");q.placeholder="Pesquisar…";q.value=IF.q;q.oninput=()=>{IF.q=q.value;rows()};
+ const s=el("select");["","Disponível","Reservada","Vendida","Retirada"].forEach(x=>s.appendChild(new Option(x||"Todos os estados",x)));s.value=IF.s;s.onchange=()=>{IF.s=s.value;rows()};
+ const c=el("select");["",...CATS].forEach(x=>c.appendChild(new Option(x||"Todas as categorias",x)));c.value=IF.c;c.onchange=()=>{IF.c=c.value;rows()};
+ const nb=el("button","on","+ Nova peça");nb.onclick=()=>openF(null);$("#ib").append(q,s,c,nb);
+ function rows(){const L=INV.p.filter(p=>(!IF.s||p.s===IF.s)&&(!IF.c||p.c===IF.c)&&(p.n+" "+p.r+" "+(p.loc||"")+" "+(p.d||"")).toLowerCase().includes(IF.q.toLowerCase()));
+  const box=$("#it");box.innerHTML="";
+  tbl(["Foto","Ref.","Peça","Categoria","Estado","Compra","Anunciado","Entrada","Local",""],L.map(p=>{const im=el("img");im.alt="";if((p.imgs||[])[0])im.src=p.imgs[0];
+   const sold=p.s==="Vendida"&&OPS.vendas.some(x=>x.pid===p.id);
+   return[im,p.r,p.n,p.c,p.s,p.pa?eur(num(p.pa)):"—",p.pr?eur(num(p.pr)):"—",p.di||"—",p.loc||"—",acts(btn("Editar",()=>openF(p)),...(sold?[]:[btn("Vender",()=>sell(p))]))]}),box)}
+ rows()}
+function openF(p){ed=p?p.id:null;IM=p?[...(p.imgs||[])]:[];$("#ft").textContent=p?"Editar "+p.r+" · "+p.n:"Nova peça";say("#ms","",2);
+ FL.forEach(([k])=>{$("#f_"+k).value=p?(p[k]||""):(k==="di"?today():k==="s"?"Disponível":k==="c"?CATS[0]:"")});
+ $("#f_s").disabled=!!p&&p.s==="Vendida";if(p&&p.s!=="Vendida")$("#f_s").value=p.s;$("#f_i").value="";th();$("#df").showModal()}
+const FL=[["n","Nome da peça *","t"],["c","Categoria","s",CATS],["e","Época / ano aproximado","t"],["mt","Materiais","t"],["m","Dimensões","t"],["k","Estado de conservação","t"],["pa","Preço de aquisição (€)","n"],["pr","Preço anunciado (€)","n"],["cu","Custos adicionais (€)","n"],["di","Data de entrada","d"],["loc","Localização (armazém/loja)","t"],["s","Estado","s",STS],["rp","Reserva até","d"],["d","Descrição","a"],["h","História / proveniência","a"]];
+$("#ff").innerHTML=FL.map(([k,l,t,o])=>'<label'+(t==="a"?' class="w"':'')+'>'+l+(t==="s"?'<select id="f_'+k+'">'+o.map(x=>"<option>"+x+"</option>").join("")+"</select>":t==="a"?'<textarea id="f_'+k+'" rows="3"></textarea>':'<input id="f_'+k+'" type="'+(t==="d"?"date":"text")+'"'+(t==="n"?' inputmode="decimal"':"")+(k==="n"?" required":"")+">")+"</label>").join("");
+function th(){const b=$("#th");b.innerHTML="";IM.forEach((x,i)=>{const s=el("span"),im=el("img"),r=el("button",0,"×");im.src=x;im.alt="Foto "+(i+1);r.type="button";r.title="Remover";r.onclick=()=>{IM.splice(i,1);th()};s.append(im,r);b.appendChild(s)})}
+$("#f_i").onchange=async e=>{for(const f of e.target.files){try{const b=await createImageBitmap(f),s=Math.min(1,1000/Math.max(b.width,b.height)),c=document.createElement("canvas");
+ c.width=Math.round(b.width*s);c.height=Math.round(b.height*s);c.getContext("2d").drawImage(b,0,0,c.width,c.height);IM.push(c.toDataURL("image/jpeg",.82))}catch(x){say("#ms","Não foi possível ler uma das imagens.",0)}}th();e.target.value=""};
+$("#fc").onclick=()=>$("#df").close();
+$("#fm").onsubmit=async e=>{e.preventDefault();if(!IM.length){say("#ms","Acrescente pelo menos uma fotografia.",0);return}
+ const o={};FL.forEach(([k])=>o[k]=$("#f_"+k).value.trim());if(o.s!=="Reservada")o.rp="";$("#df").close();
+ await run(async()=>{const imgs=[];for(const[i,x]of IM.entries()){if(x.startsWith("data:")){const pth="img/p"+Date.now()+"_"+i+".jpg";await wr(PUB,pth,x.split(",")[1],"Foto: "+o.n);imgs.push(pth)}else imgs.push(x)}
+  o.imgs=imgs;
+  if(ed){const p=INV.p.find(q=>q.id===ed);if(p.s==="Vendida")o.s="Vendida";if(num(p.pr)!==num(o.pr))lg("preço",p,o.pr);if(p.s!==o.s)lg(o.s==="Reservada"?"reserva":"estado "+o.s,p,"");Object.assign(p,o);lg("edição",p,"")}
+  else{o.id="p"+Date.now();o.r="AV-"+String(++INV.seq).padStart(3,"0");INV.p.unshift(o);lg("entrada",o,o.pa)}
+  await persist((ed?"Editou ":"Adicionou ")+o.n)})};
+
+/* vendas */
+function sell(p){SP=p;say("#v_m","",2);$("#v_t").textContent="Registar venda · "+p.r+" · "+p.n;$("#v_pv").value=p.pr||"";$("#v_dv").value=today();$("#v_cu").value=p.cu||"";$("#dv").showModal()}
+$("#v_x").onclick=()=>$("#dv").close();
+$("#v_ok").onclick=async()=>{const p=SP,pv=num($("#v_pv").value);
+ if(!pv){say("#v_m","Indique o preço de venda efetivo.",0);return}
+ if(OPS.vendas.some(v=>v.pid===p.id)){say("#v_m","Esta peça já tem uma venda registada.",0);return}
+ const v={id:"v"+Date.now(),pid:p.id,r:p.r,n:p.n,c:p.c,dv:$("#v_dv").value||today(),pv,pa:num(p.pa),cu:num($("#v_cu").value)};
+ $("#dv").close();await run(async()=>{OPS.vendas.unshift(v);p.s="Vendida";p.cu=String(v.cu);p.rp="";lg("venda",p,pv);await persist("Venda "+p.r)})};
+function undo(v){if(!confirm("Anular a venda de “"+v.n+"”? A peça volta a Disponível."))return;
+ run(async()=>{OPS.vendas=OPS.vendas.filter(x=>x.id!==v.id);const p=INV.p.find(q=>q.id===v.pid);if(p)p.s="Disponível";lg("venda anulada",v,v.pv);await persist("Anulou venda "+v.r)})}
+function vVen(){const v=view("<h2>Vendas</h2><div id='pd'></div><div id='vt'></div><h3>Histórico de operações</h3><div id='lo'></div>");
+ const pend=INV.p.filter(p=>p.s==="Vendida"&&!OPS.vendas.some(x=>x.pid===p.id));
+ if(pend.length){$("#pd").innerHTML="<h3>Vendidas sem registo</h3>";tbl(["Ref.","Peça",""],pend.map(p=>[p.r,p.n,btn("Registar venda",()=>sell(p))]),$("#pd"))}
+ const V=OPS.vendas.slice().sort((a,b)=>b.dv.localeCompare(a.dv));
+ $("#vt").insertAdjacentHTML("beforeend",kp([["Faturação total",eur(sum(V,x=>x.pv)),V.length+" vendas"],["Lucro total",eur(sum(V,x=>x.pv-x.pa-x.cu)),""]]));
+ tbl(["Data","Ref.","Peça","Categoria","Venda","Aquisição","Custos","Lucro","Margem",""],V.map(x=>{const l=x.pv-x.pa-x.cu;return[x.dv,x.r,x.n,x.c,eur(x.pv),eur(x.pa),eur(x.cu),eur(l),(x.pv?l/x.pv*100:0).toFixed(1)+" %",btn("Anular",()=>undo(x))]}),$("#vt"));
+ tbl(["Data e hora","Operação","Ref.","Peça","Valor"],OPS.log.slice(0,100).map(l=>[new Date(l.t).toLocaleString("pt-PT"),l.k,l.r||"",l.n,l.v!==""&&l.v!=null&&!isNaN(num(l.v))&&l.v!==""?eur(num(l.v)):""]),$("#lo"))}
+
+/* compras e reservas */
+function vCom(){const v=view("<h2>Compras (entradas no inventário)</h2><div id='ck'></div><div id='ct'></div>");
+ const L=INV.p.filter(p=>num(p.pa)||p.di).sort((a,b)=>(b.di||"").localeCompare(a.di||""));
+ $("#ck").innerHTML=kp([["Total investido em aquisição",eur(sum(L,p=>num(p.pa))),L.length+" peças"],["Custos adicionais",eur(sum(L,p=>num(p.cu))),""]]);
+ tbl(["Entrada","Ref.","Peça","Aquisição","Custos","Total investido","Estado","Local"],L.map(p=>[p.di||"—",p.r,p.n,eur(num(p.pa)),eur(num(p.cu)),eur(num(p.pa)+num(p.cu)),p.s,p.loc||"—"]),$("#ct"))}
+function vRes(){view("<h2>Reservas</h2><div id='rt'></div>");
+ const L=INV.p.filter(p=>p.s==="Reservada"),t=D(today());
+ tbl(["Ref.","Peça","Anunciado","Reserva até","Dias","",],L.map(p=>{const d=p.rp?Math.round((D(p.rp)-t)/864e5):null;
+  return[p.r,p.n,p.pr?eur(num(p.pr)):"—",p.rp||"sem prazo",d===null?"—":d<0?"prazo ultrapassado ("+(-d)+" d)":d+" d",
+   acts(btn("Vender",()=>sell(p)),btn("Libertar",()=>run(async()=>{p.s="Disponível";p.rp="";lg("reserva libertada",p,"");await persist("Libertou "+p.r)})))]}),$("#rt"))}
+
+/* relatórios e configurações */
+function xl(){if(!window.XLSX){say("#gm","A biblioteca do Excel não carregou. Verifique a internet.",0);return}
+ const wb=XLSX.utils.book_new(),add=(r,n)=>XLSX.utils.book_append_sheet(wb,XLSX.utils.json_to_sheet(r.length?r:[{}]),n);
+ add(INV.p.map(p=>({Ref:p.r,Peça:p.n,Categoria:p.c,Estado:p.s,"Preço aquisição":num(p.pa),"Preço anunciado":num(p.pr),"Custos":num(p.cu),Entrada:p.di,Local:p.loc,Época:p.e,Materiais:p.mt,Dimensões:p.m,Conservação:p.k})),"Inventário");
+ add(OPS.vendas.map(v=>({Data:v.dv,Ref:v.r,Peça:v.n,Categoria:v.c,"Preço venda":v.pv,Aquisição:v.pa,Custos:v.cu,Lucro:v.pv-v.pa-v.cu,"Margem %":v.pv?+((v.pv-v.pa-v.cu)/v.pv*100).toFixed(1):0})),"Vendas");
+ add(OPS.log.map(l=>({Data:l.t,Operação:l.k,Ref:l.r,Peça:l.n,Valor:l.v})),"Histórico");
+ XLSX.writeFile(wb,"arca-do-vale-"+today()+".xlsx")}
+function vRel(){const v=view("<h2>Relatórios e estatísticas</h2><p>Os relatórios exportam o inventário, as vendas e o histórico de operações. O Excel abre em folhas separadas.</p><div class='ac' id='rb'></div><h3>Resumo por ano</h3><div id='ra'></div>");
+ $("#rb").append(btn("Exportar Excel (.xlsx)",xl),btn("Exportar vendas (CSV)",()=>{const h="Data;Ref;Peça;Categoria;Venda;Aquisição;Custos;Lucro\n",r=OPS.vendas.map(x=>[x.dv,x.r,'"'+x.n.replace(/"/g,'""')+'"',x.c,x.pv,x.pa,x.cu,x.pv-x.pa-x.cu].join(";")).join("\n");
+  const a=el("a");a.href=URL.createObjectURL(new Blob(["\ufeff"+h+r],{type:"text/csv"}));a.download="vendas-"+today()+".csv";a.click()}));
+ const ys=[...new Set(OPS.vendas.map(x=>x.dv.slice(0,4)))].sort().reverse();
+ tbl(["Ano","Vendas","Faturação","Lucro","Margem"],ys.map(y=>{const x=OPS.vendas.filter(s=>s.dv.startsWith(y)),f=sum(x,s=>s.pv),l=sum(x,s=>s.pv-s.pa-s.cu);return[y,x.length,eur(f),eur(l),(f?l/f*100:0).toFixed(1)+" %"]}),$("#ra"))}
+function vSet(){const v=view("<h2>Configurações</h2><p>Repositório público (site): <strong>"+PUB+"</strong><br>Repositório privado (dados): <strong>"+PRV+"</strong></p><p>Os valores de compra, as vendas e o histórico ficam só no repositório privado. O site público recebe apenas nome, descrição, fotografias, preço anunciado e estado.</p><div class='ac' id='sb'></div><p><small>Mural, clientes e respostas padrão chegam nas fases seguintes.</small></p>");
+ $("#sb").appendChild(btn("Descarregar cópia de segurança (JSON)",()=>{const a=el("a");a.href=URL.createObjectURL(new Blob([JSON.stringify({inventario:INV,operacoes:OPS},null,1)],{type:"application/json"}));a.download="arca-do-vale-backup-"+today()+".json";a.click()}))}
+if(tok){$("#tk").value=tok;enter()}
 </script>
 </body>
 </html>
