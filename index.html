@@ -53,6 +53,14 @@ background:linear-gradient(90deg,var(--espresso) 32%,rgba(30,18,11,.55) 62%,rgba
 .hero em{display:block;font-size:clamp(1.3rem,3vw,1.9rem);margin-bottom:2rem}
 
 [hidden]{display:none!important}
+.about h3{margin:1.4rem 0 .4rem;font-size:1.2rem}
+.vi{text-align:center;margin:0 0 1.4rem}
+.atr{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:1rem}
+.atc{background:var(--paper2);border:1px solid #c9954a80;border-radius:8px;padding:1rem}
+.atc small{color:var(--bronze);letter-spacing:.08em;text-transform:uppercase;font-size:.8rem}
+.atc h3{margin:.2rem 0 .4rem;font-size:1.1rem}.atc p{margin:0 0 .5rem;font-size:1rem}.atc a{color:var(--bronze)}
+.hor{max-width:300px;margin:0;font-size:1rem;opacity:.9;text-align:center}
+.lgl{display:flex;flex-wrap:wrap;gap:.5rem 1.4rem;justify-content:center;margin-top:1.2rem;font-size:1rem}.lgl a{color:#e2b66f}
 #contactos .contact{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:2.5rem 2rem;align-items:start;justify-items:center;text-align:center}
 #contactos .contact div{min-width:0}
 #contactos .fc{display:flex;flex-direction:column;align-items:center;gap:1rem;width:100%}
@@ -212,6 +220,7 @@ nav.open{display:flex}
 <div class="dd"><button type="button" aria-haspopup="true">Coleções ▾</button>
 <ul><li><a href="#catalogo" data-cat="Mobiliário">Mobiliário</a></li><li><a href="#catalogo" data-cat="Antiguidades">Antiguidades</a></li><li><a href="#catalogo" data-cat="Colecionismo">Colecionismo</a></li></ul></div>
 <a href="#sobre">Sobre nós</a>
+<a href="#visitar">Visitar</a>
 <a href="#contactos">Contactos</a>
 </nav>
 <div class="soc" data-soc=""></div>
@@ -267,8 +276,18 @@ nav.open{display:flex}
 <section class="light" id="sobre" style="background:var(--paper2)">
 <div class="wrap about">
 <h2 class="rule">Sobre nós</h2>
-<p>Na Arca do Vale reunimos mobiliário, relógios, porcelanas, livros e outros objetos com passado, escolhidos um a um para voltarem a ter casa.</p>
-<p>Compramos, vendemos e avaliamos peças antigas. Se procura algo em particular, diga-nos: ajudamos a encontrá-lo.</p>
+<h3 id="sb-t">Curadoria de antiguidades e velharias</h3>
+<p id="sb-p">Na Arca do Vale selecionamos mobiliário tradicional português, relógios mecânicos, porcelanas, livros antigos e peças de colecionismo com caráter. Compramos recheios e peças avulsas, vendemos com envio ou levantamento na Serra do Açor e fazemos avaliações sem compromisso. Procura uma peça para um projeto de decoração ou restauro? Diga-nos o que imagina e procuramo-la por si.</p>
+<h3 id="sb-vt">Quer vender antiguidades ou o recheio de uma casa?</h3>
+<p id="sb-vp">Envie-nos fotografias das suas peças por WhatsApp. Fazemos uma primeira avaliação rápida e justa, com total discrição.</p>
+<p><a class="btn solid" id="sb-b" data-wa="Olá! Gostaria de uma avaliação gratuita das minhas peças. Vou enviar as fotografias." href="#" target="_blank" rel="noopener">Enviar fotos para avaliação gratuita</a></p>
+</div>
+</section>
+<section class="light" id="visitar">
+<div class="wrap">
+<h2 class="rule" id="vi-t">Visite a Serra do Açor</h2>
+<p class="vi" id="vi-p">Venha ver as nossas peças e aproveite para conhecer a região.</p>
+<div class="atr" id="vi-l"><article class="atc"><small>Hospedagem</small><h3>Refúgio da Moura</h3><p>Hospedagem para quem quer prolongar a visita e descansar na região.</p></article><article class="atc"><small>Cocktail bar</small><h3>Mirror &amp; Co.</h3><p>Cocktails e ambiente descontraído para terminar o dia depois de uma visita à serra.</p></article><article class="atc"><small>Paisagem protegida</small><h3>Serra do Açor</h3><p>A maior montanha xistosa de Portugal, com aldeias de xisto, percursos pedestres e rios de água fresca.</p><a href="https://www.visitportugal.com/pt-pt/content/paisagem-protegida-da-serra-do-acor" target="_blank" rel="noopener">Saber mais</a></article><article class="atc"><small>Aldeia Histórica</small><h3>Piódão</h3><p>Conhecida como a “aldeia presépio”, tem casas de xisto dispostas pela encosta e uma praia fluvial junto à aldeia.</p></article><article class="atc"><small>Montanha</small><h3>Serra da Estrela</h3><p>A serra vizinha, procurada pela paisagem de alta montanha e, em invernos frios, pela neve. Um bom complemento à visita.</p></article></div>
 </div>
 </section>
 
@@ -278,7 +297,7 @@ nav.open{display:flex}
 <form id="sell">
 <input id="sn" placeholder="O seu nome" aria-label="O seu nome" required="">
 <textarea id="sd" rows="3" placeholder="Descreva a peça (tipo, estado, medidas)" aria-label="Descrição da peça" required=""></textarea>
-<button class="btn" type="submit">Enviar por WhatsApp</button>
+<button class="btn" type="submit">Enviar fotos para avaliação gratuita</button>
 </form>
 </div>
 </section>
@@ -287,7 +306,7 @@ nav.open{display:flex}
 <div class="wrap">
 <h2 class="rule">Contactos</h2>
 <div class="contact">
-<div class="fc"><h3>Onde estamos</h3><div class="row"><a class="ct" href="https://www.google.com/maps/search/?api=1&amp;query=Sorga%C3%A7osa%2C%20Serra%20do%20A%C3%A7or" target="_blank" rel="noopener"><svg class="i" aria-hidden="true"><use href="#mont"/></svg><span>Sorgaçosa, Serra do Açor</span></a></div></div>
+<div class="fc"><h3>Onde estamos</h3><div class="row"><a class="ct" href="https://www.google.com/maps/search/?api=1&amp;query=Sorga%C3%A7osa%2C%20Serra%20do%20A%C3%A7or" target="_blank" rel="noopener"><svg class="i" aria-hidden="true"><use href="#mont"/></svg><span id="ct-m">Sorgaçosa, Serra do Açor</span></a></div><a class="btn solid" id="ct-rota" href="https://www.google.com/maps/dir/?api=1&amp;destination=Sorga%C3%A7osa%2C%20Serra%20do%20A%C3%A7or" target="_blank" rel="noopener">Abrir rota no Google Maps</a><p class="hor" id="ct-h">Visitas por marcação. Combine connosco por WhatsApp antes de se deslocar, para garantirmos que a loja está aberta à sua chegada.</p></div>
 <div class="fc"><h3>Fale connosco</h3><div class="row"><a class="ct" href="tel:+351926972668"><svg class="i" aria-hidden="true"><use href="#tel"/></svg><span>+351 926 972 668</span></a><a class="ct" href="mailto:arcadovale@gmail.com"><svg class="i" aria-hidden="true"><use href="#mail"/></svg><span>arcadovale@gmail.com</span></a></div></div>
 <div class="fc"><h3>Redes sociais</h3><div class="row soc" data-soc></div></div>
 </div>
@@ -302,6 +321,7 @@ nav.open{display:flex}
 <em>Cada peça guarda uma história.</em>
 <a class="adm" href="admin.html">Administração</a>
 </div>
+<div class="wrap lgl"><a href="informacao-legal.html">Informação legal</a><a href="termos.html">Termos e condições</a><a href="privacidade.html">Privacidade e cookies</a><a href="https://www.livroreclamacoes.pt" target="_blank" rel="noopener">Livro de Reclamações</a></div>
 </footer>
 
 <dialog id="dlg" aria-labelledby="dt"><div class="mod"><img id="di" alt=""><div><button class="x" id="dx" aria-label="Fechar">×</button><h3 id="dt"></h3><small id="dc"></small><p id="dd"></p><p><strong id="dp"></strong></p><a class="btn" id="dw" href="#" target="_blank" rel="noopener">Pedir informação →</a></div></div></dialog>
@@ -349,7 +369,7 @@ $("#dx").onclick=()=>$("#dlg").close();
 $("#dlg").addEventListener("click",e=>{if(e.target===$("#dlg"))$("#dlg").close()});
 
 $("#sell").onsubmit=e=>{e.preventDefault();
-  window.open(wa("Olá! O meu nome é "+$("#sn").value+". Tenho uma peça para mostrar: "+$("#sd").value),"_blank","noopener")};
+  window.open(wa("Olá! O meu nome é "+$("#sn").value+". Gostaria de uma avaliação gratuita desta peça (envio as fotografias a seguir): "+$("#sd").value),"_blank","noopener")};
 $$("[data-wa]").forEach(a=>a.href=wa(a.dataset.wa));
 
 const ic=(id,l,h)=>'<a href="'+h+'"'+(h.startsWith("mailto:")?"":' target="_blank" rel="noopener"')+' aria-label="'+l+'" title="'+l+'"><svg class="i f"><use href="#'+id+'"/></svg></a>';
@@ -362,6 +382,19 @@ $$("nav a").forEach(a=>a.addEventListener("click",()=>$("#menu").classList.remov
 render();
 
 fetch("pecas.json?v="+Date.now()).then(r=>r.ok?r.json():null).then(d=>{if(d&&Array.isArray(d.p)){DB=d;P=d.p;render()}}).catch(()=>{});
+fetch("site.json?v="+Date.now()).then(r=>r.ok?r.json():null).then(d=>{if(!d)return;
+ const T=(s,v)=>{const e=document.querySelector(s);if(e&&v)e.textContent=v};
+ const s=d.sobre||{},c=d.contacto||{},v=d.visitar||{};
+ T("#sb-t",s.titulo);T("#sb-p",s.texto);T("#sb-vt",s.vender_titulo);T("#sb-vp",s.vender_texto);T("#sb-b",s.botao);
+ T("#ct-m",c.morada);T("#ct-h",c.horario);T("#ct-rota",c.botao_maps);
+ if(c.morada){const q=encodeURIComponent(c.morada);document.querySelector("#ct-rota").href=c.maps||"https://www.google.com/maps/dir/?api=1&destination="+q;document.querySelector("#ct-m").closest("a").href="https://www.google.com/maps/search/?api=1&query="+q}
+ T("#vi-t",v.titulo);T("#vi-p",v.intro);
+ if(Array.isArray(v.itens)&&v.itens.length){const L=document.querySelector("#vi-l");L.innerHTML="";
+  v.itens.forEach(i=>{const a=document.createElement("article"),k=document.createElement("small"),h=document.createElement("h3"),p=document.createElement("p");
+   a.className="atc";k.textContent=i.t||"";h.textContent=i.n||"";p.textContent=i.d||"";a.append(k,h,p);
+   if(i.l&&/^https?:\/\//.test(i.l)){const l=document.createElement("a");l.href=i.l;l.target="_blank";l.rel="noopener";l.textContent="Saber mais";a.appendChild(l)}
+   L.appendChild(a)})}
+}).catch(()=>{});
 </script>
 
 

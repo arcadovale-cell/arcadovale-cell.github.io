@@ -1,0 +1,60 @@
+{
+ "sobre": {
+  "titulo": "Curadoria de antiguidades e velharias",
+  "texto": "Na Arca do Vale selecionamos mobiliário tradicional português, relógios mecânicos, porcelanas, livros antigos e peças de colecionismo com caráter. Compramos recheios e peças avulsas, vendemos com envio ou levantamento na Serra do Açor e fazemos avaliações sem compromisso. Procura uma peça para um projeto de decoração ou restauro? Diga-nos o que imagina e procuramo-la por si.",
+  "vender_titulo": "Quer vender antiguidades ou o recheio de uma casa?",
+  "vender_texto": "Envie-nos fotografias das suas peças por WhatsApp. Fazemos uma primeira avaliação rápida e justa, com total discrição.",
+  "botao": "Enviar fotos para avaliação gratuita"
+ },
+ "contacto": {
+  "morada": "Sorgaçosa, Serra do Açor",
+  "horario": "Visitas por marcação. Combine connosco por WhatsApp antes de se deslocar, para garantirmos que a loja está aberta à sua chegada.",
+  "botao_maps": "Abrir rota no Google Maps",
+  "maps": ""
+ },
+ "visitar": {
+  "titulo": "Visite a Serra do Açor",
+  "intro": "Venha ver as nossas peças e aproveite para conhecer a região.",
+  "itens": [
+   {
+    "n": "Refúgio da Moura",
+    "t": "Hospedagem",
+    "d": "Hospedagem para quem quer prolongar a visita e descansar na região.",
+    "l": ""
+   },
+   {
+    "n": "Mirror & Co.",
+    "t": "Cocktail bar",
+    "d": "Cocktails e ambiente descontraído para terminar o dia depois de uma visita à serra.",
+    "l": ""
+   },
+   {
+    "n": "Serra do Açor",
+    "t": "Paisagem protegida",
+    "d": "A maior montanha xistosa de Portugal, com aldeias de xisto, percursos pedestres e rios de água fresca.",
+    "l": "https://www.visitportugal.com/pt-pt/content/paisagem-protegida-da-serra-do-acor"
+   },
+   {
+    "n": "Piódão",
+    "t": "Aldeia Histórica",
+    "d": "Conhecida como a “aldeia presépio”, tem casas de xisto dispostas pela encosta e uma praia fluvial junto à aldeia.",
+    "l": ""
+   },
+   {
+    "n": "Serra da Estrela",
+    "t": "Montanha",
+    "d": "A serra vizinha, procurada pela paisagem de alta montanha e, em invernos frios, pela neve. Um bom complemento à visita.",
+    "l": ""
+   }
+  ]
+ },
+ "legal": {
+  "nome": "",
+  "nif": "",
+  "morada": "",
+  "cae": "",
+  "ral": "",
+  "data": "",
+  "validado": false
+ }
+}
