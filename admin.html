@@ -115,14 +115,16 @@ const today=()=>{const t=new Date();return t.getFullYear()+"-"+String(t.getMonth
 const D=s=>{const[y,m,d]=String(s).split("-").map(Number);return new Date(y,m-1,d)};
 const b64=s=>{let b="";new TextEncoder().encode(s).forEach(x=>b+=String.fromCharCode(x));return btoa(b)};
 const say=(s,t,k)=>{const e=$(s);e.textContent=t;e.className=k===0?"er":k===1?"ok":""};
-function fail(x){const s=x.status,m=x.message||"",rp=x.repo||"";
+function fail(x){const s=x.status,m=x.message||"",rp=x.repo||"",g=" (GitHub: “"+m+"”)";
  if(s===0)return "Sem ligação ao GitHub. Verifique a internet e tente outra vez.";
  if(s===401)return "O código não é válido: está errado, expirou ou foi apagado. Crie um novo no GitHub e entre outra vez.";
  if(/rate limit/i.test(m))return "O GitHub pediu uma pausa por excesso de pedidos. Espere alguns minutos.";
  if(s===409||/sha/i.test(m))return "Outra alteração foi gravada entretanto. Recarreguei os dados: repita a ação.";
- if(s===403||s===404)return "Sem acesso ao repositório "+rp+". No GitHub, abra o código e confirme: Repository access inclui "+PUB+" e "+PRV+", e Contents = Read and write.";
- if(s===422)return "O GitHub recusou os dados enviados: "+m;
- return "Erro inesperado do GitHub ("+(s||"?")+"): "+m}
+ if(/empty|branch/i.test(m)&&(s===404||s===409||s===422))return "O repositório "+rp+" está vazio ou sem o ramo main. No GitHub, abra-o, escolha “Add a README” (ou crie qualquer ficheiro) e tente outra vez."+g;
+ if(/not accessible by/i.test(m))return "O código chega ao repositório "+rp+" mas não tem a permissão Contents = Read and write. No GitHub, edite o código, ponha Contents em Read and write, guarde e entre outra vez."+g;
+ if(s===403||s===404)return "Sem acesso ao repositório "+rp+". Confirme que existe, que o código inclui "+PUB+" e "+PRV+" em Repository access, que Contents = Read and write e que o código ainda não expirou."+g;
+ if(s===422)return "O GitHub recusou os dados enviados."+g;
+ return "Erro inesperado do GitHub ("+(s||"?")+")."+g}
 async function api(repo,u,o){let r;
  try{r=await fetch("https://api.github.com/repos/"+OWN+"/"+repo+u,{...o,headers:{Authorization:"Bearer "+tok,Accept:"application/vnd.github+json","Content-Type":"application/json"}})}
  catch(e){throw Object.assign(new Error("rede"),{status:0,repo})}
@@ -130,8 +132,10 @@ async function api(repo,u,o){let r;
  if(!r.ok)throw Object.assign(new Error(j.message||String(r.status)),{status:r.status,repo});return j}
 async function rd(repo,path){const f=await api(repo,"/contents/"+path+"?ref="+BR+"&t="+Date.now());
  sh[repo+path]=f.sha;const o=JSON.parse(new TextDecoder().decode(Uint8Array.from(atob(f.content.replace(/\s/g,"")),c=>c.charCodeAt(0))));last[repo+path]=JSON.stringify(o);return o}
-async function wr(repo,path,c64,msg){const k=repo+path;
- const r=await api(repo,"/contents/"+path,{method:"PUT",body:JSON.stringify({message:msg,content:c64,branch:BR,...(sh[k]?{sha:sh[k]}:{})})});sh[k]=r.content.sha;return r}
+async function wr(repo,path,c64,msg){const k=repo+path,body={message:msg,content:c64,...(sh[k]?{sha:sh[k]}:{})};let r;
+ try{r=await api(repo,"/contents/"+path,{method:"PUT",body:JSON.stringify({...body,branch:BR})})}
+ catch(e){if(e.status===404&&/branch/i.test(e.message))r=await api(repo,"/contents/"+path,{method:"PUT",body:JSON.stringify(body)});else throw e}
+ sh[k]=r.content.sha;return r}
 async function put(repo,path,obj,msg){const s=JSON.stringify(obj);if(last[repo+path]===s)return;await wr(repo,path,b64(s),msg);last[repo+path]=s}
 const toPub=p=>({id:p.id,r:p.r,n:p.n,c:p.c,e:p.e,m:p.m,mt:p.mt,k:p.k,d:p.d,pr:p.pr,s:p.s,img:(p.imgs||[])[0]||"",imgs:p.imgs||[]});
 async function persist(msg){
@@ -141,13 +145,15 @@ async function loadAll(){
  try{INV=await rd(PRV,"inventario.json")}catch(e){if(e.status===404)INV=null;else throw e}
  try{OPS=await rd(PRV,"operacoes.json")}catch(e){if(e.status===404)OPS={log:[],vendas:[]};else throw e}
  if(OPS){OPS.log=OPS.log||[];OPS.vendas=OPS.vendas||[]}
- try{await rd(PUB,"pecas.json")}catch(e){if(e.status!==404)throw e}}
+ try{await rd(PUB,"pecas.json")}catch(e){if(e.status!==404)throw e}
+ try{SITE=await rd(PUB,"site.json")}catch(e){if(e.status===404)SITE=null;else throw e}}
 async function run(fn){say("#gm","A guardar… pode demorar alguns segundos.",2);
  try{await fn();say("#gm","Guardado. O site público atualiza em 1 a 3 minutos.",1)}
  catch(e){say("#gm",fail(e),0);await loadAll().catch(()=>{})}
  show(tabNow)}
 const lg=(k,p,v)=>{OPS.log.unshift({t:new Date().toISOString(),k,r:p.r,n:p.n,v:v||""});OPS.log.length=Math.min(OPS.log.length,500)};
 
+let SITE=null;
 /* acesso */
 async function enter(){
  tok=$("#tk").value.trim()||tok;if(!tok)return;say("#lm","A verificar…",2);
@@ -169,10 +175,10 @@ $("#mg_b").onclick=async()=>{say("#mg_m","A migrar…",2);
 function start(){PER={t:"m",y:new Date().getFullYear(),i:new Date().getMonth()};$("#ap").hidden=false;
  fetch("https://api.github.com/user",{headers:{Authorization:"Bearer "+tok}}).then(r=>r.json()).then(u=>{if(u.login)$("#who").textContent="Conta: "+u.login}).catch(()=>{});
  show("d")}
-const TABS=[["d","Painel geral"],["i","Inventário e peças"],["c","Compras"],["v","Vendas"],["r","Reservas"],["x","Relatórios"],["s","Configurações"]];
+const TABS=[["d","Painel geral"],["i","Inventário e peças"],["c","Compras"],["v","Vendas"],["r","Reservas"],["x","Relatórios"],["w","Conteúdos do site"],["s","Configurações"]];
 function show(t){tabNow=t;
  $("#nv").innerHTML="";TABS.forEach(([k,l])=>{const b=document.createElement("button");b.textContent=l;if(k===t)b.setAttribute("aria-current","page");b.onclick=()=>{say("#gm","",2);show(k)};$("#nv").appendChild(b)});
- ({d:vDash,i:vInv,c:vCom,v:vVen,r:vRes,x:vRel,s:vSet})[t]()}
+ ({d:vDash,i:vInv,c:vCom,v:vVen,r:vRes,x:vRel,w:vSite,s:vSet})[t]()}
 
 /* utilitários de interface */
 const el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
@@ -229,7 +235,7 @@ function vInv(){const v=view("<h2>Inventário e peças</h2><div class='bar' id='
   const box=$("#it");box.innerHTML="";
   tbl(["Foto","Ref.","Peça","Categoria","Estado","Compra","Anunciado","Entrada","Local",""],L.map(p=>{const im=el("img");im.alt="";if((p.imgs||[])[0])im.src=p.imgs[0];
    const sold=p.s==="Vendida"&&OPS.vendas.some(x=>x.pid===p.id);
-   return[im,p.r,p.n,p.c,p.s,p.pa?eur(num(p.pa)):"—",p.pr?eur(num(p.pr)):"—",p.di||"—",p.loc||"—",acts(btn("Editar",()=>openF(p)),...(sold?[]:[btn("Vender",()=>sell(p))]))]}),box)}
+   return[im,p.r,p.n,p.c,p.s,p.pa?eur(num(p.pa)):"—",p.pr?eur(num(p.pr)):"—",p.di||"—",p.loc||"—",acts(btn("Editar",()=>openF(p)),...(sold?[]:[btn("Vender",()=>sell(p))]),btn("Eliminar",()=>del(p)))]}),box)}
  rows()}
 function openF(p){ed=p?p.id:null;IM=p?[...(p.imgs||[])]:[];$("#ft").textContent=p?"Editar "+p.r+" · "+p.n:"Nova peça";say("#ms","",2);
  FL.forEach(([k])=>{$("#f_"+k).value=p?(p[k]||""):(k==="di"?today():k==="s"?"Disponível":k==="c"?CATS[0]:"")});
@@ -291,6 +297,36 @@ function vRel(){const v=view("<h2>Relatórios e estatísticas</h2><p>Os relatór
  tbl(["Ano","Vendas","Faturação","Lucro","Margem"],ys.map(y=>{const x=OPS.vendas.filter(s=>s.dv.startsWith(y)),f=sum(x,s=>s.pv),l=sum(x,s=>s.pv-s.pa-s.cu);return[y,x.length,eur(f),eur(l),(f?l/f*100:0).toFixed(1)+" %"]}),$("#ra"))}
 function vSet(){const v=view("<h2>Configurações</h2><p>Repositório público (site): <strong>"+PUB+"</strong><br>Repositório privado (dados): <strong>"+PRV+"</strong></p><p>Os valores de compra, as vendas e o histórico ficam só no repositório privado. O site público recebe apenas nome, descrição, fotografias, preço anunciado e estado.</p><div class='ac' id='sb'></div><p><small>Mural, clientes e respostas padrão chegam nas fases seguintes.</small></p>");
  $("#sb").appendChild(btn("Descarregar cópia de segurança (JSON)",()=>{const a=el("a");a.href=URL.createObjectURL(new Blob([JSON.stringify({inventario:INV,operacoes:OPS},null,1)],{type:"application/json"}));a.download="arca-do-vale-backup-"+today()+".json";a.click()}))}
+
+function del(p){
+ if(OPS.vendas.some(v=>v.pid===p.id)){alert("Esta peça tem uma venda registada e não pode ser eliminada, para não alterar o histórico financeiro. Edite a ficha e passe o estado a “Retirada” para deixar de aparecer no site.");return}
+ if(!confirm("Eliminar “"+p.n+"” ("+p.r+")? Deixa de aparecer no site e no inventário. Esta ação não se desfaz."))return;
+ run(async()=>{INV.p=INV.p.filter(x=>x.id!==p.id);lg("eliminação",p,"");await persist("Eliminou "+p.r)})}
+const SF=[["sobre","titulo","Sobre nós · título","t"],["sobre","texto","Sobre nós · texto","a"],["sobre","vender_titulo","Vender · título","t"],["sobre","vender_texto","Vender · texto","a"],["sobre","botao","Vender · texto do botão","t"],["contacto","morada","Morada (texto e rota)","t"],["contacto","horario","Horário / visitas por marcação","a"],["contacto","botao_maps","Texto do botão do mapa","t"],["contacto","maps","Ligação da rota (opcional)","t"],["visitar","titulo","Visitar · título","t"],["visitar","intro","Visitar · introdução","a"]];
+const LF=[["nome","Nome ou denominação"],["nif","NIF"],["morada","Morada completa"],["cae","CAE"],["ral","Entidade RAL competente"],["data","Data da última atualização dos textos legais"]];
+function vSite(){const v=view("<h2>Conteúdos do site</h2>");
+ if(!SITE){v.appendChild(el("p","er","O ficheiro site.json ainda não está no repositório público. Carregue-o do pacote (Add file → Upload files) e recarregue esta página."));return}
+ v.appendChild(el("p",0,"As alterações aparecem no site público em 1 a 3 minutos."));
+ const f=el("form","f"),inp={};
+ const fld=(box,lbl,t,val)=>{const l=el("label",t==="a"?"w":""),i=el(t==="a"?"textarea":"input");if(t==="a")i.rows=3;i.value=val||"";l.append(lbl,i);box.appendChild(l);return i};
+ const g=el("div","fg");SF.forEach(([x,y,l,t])=>{inp[x+"."+y]=fld(g,l,t,(SITE[x]||{})[y])});f.appendChild(g);
+ f.appendChild(el("h3",0,"Atrações e experiências na região (até 8)"));
+ const box=el("div");f.appendChild(box);let IT=((SITE.visitar||{}).itens||[]).map(x=>({...x}));
+ const draw=()=>{box.innerHTML="";IT.forEach((it,i)=>{const r=el("div","fg");r.style.cssText="border:1px solid #c9954a80;border-radius:8px;padding:.7rem;margin:.6rem 0";
+  [["n","Nome","t"],["t","Tipo (ex.: Hospedagem)","t"],["l","Ligação (opcional, https://…)","t"],["d","Descrição breve","a"]].forEach(([k,l,t])=>{const q=fld(r,l,t,it[k]);q.oninput=()=>{it[k]=q.value}});
+  const c=el("div","ac");c.append(btn("▲",()=>{if(i>0){[IT[i-1],IT[i]]=[IT[i],IT[i-1]];draw()}}),btn("▼",()=>{if(i<IT.length-1){[IT[i+1],IT[i]]=[IT[i],IT[i+1]];draw()}}),btn("Remover",()=>{IT.splice(i,1);draw()}));r.appendChild(c);box.appendChild(r)})};
+ draw();f.appendChild(btn("+ Acrescentar atração",()=>{if(IT.length<8){IT.push({n:"",t:"",d:"",l:""});draw()}}));
+ f.appendChild(el("h3",0,"Dados legais (usados em Privacidade, Termos e Informação legal)"));
+ const g2=el("div","fg");LF.forEach(([k,l])=>{inp["legal."+k]=fld(g2,l,"t",(SITE.legal||{})[k])});f.appendChild(g2);
+ const cb=el("input");cb.type="checkbox";cb.checked=!!(SITE.legal||{}).validado;cb.style.width="auto";const cl=el("label");cl.append(cb," Textos legais validados por advogado (remove a nota de rascunho)");f.appendChild(cl);
+ f.appendChild(el("button","b","Guardar conteúdos"));
+ f.onsubmit=e=>{e.preventDefault();const o=JSON.parse(JSON.stringify(SITE)),ok=IT.filter(x=>(x.n||"").trim());
+  if(ok.some(x=>x.l&&x.l.trim()&&!/^https?:\/\//.test(x.l.trim()))){say("#gm","As ligações das atrações têm de começar por https://",0);return}
+  SF.forEach(([x,y])=>{o[x]=o[x]||{};o[x][y]=inp[x+"."+y].value.trim()});
+  o.visitar.itens=ok.map(x=>({n:x.n.trim(),t:(x.t||"").trim(),d:(x.d||"").trim(),l:(x.l||"").trim()}));
+  o.legal=o.legal||{};LF.forEach(([k])=>{o.legal[k]=inp["legal."+k].value.trim()});o.legal.validado=cb.checked;
+  run(async()=>{SITE=o;lg("conteúdos",{r:"",n:"Conteúdos do site"},"");await put(PUB,"site.json",SITE,"Atualizou conteúdos do site");await persist("Atualizou conteúdos do site")})};
+ v.appendChild(f)}
 if(tok){$("#tk").value=tok;enter()}
 </script>
 </body>
