@@ -319,12 +319,13 @@ function vSite(){const v=view("<h2>Conteúdos do site</h2>");
  f.appendChild(el("h3",0,"Dados legais (usados em Privacidade, Termos e Informação legal)"));
  const g2=el("div","fg");LF.forEach(([k,l])=>{inp["legal."+k]=fld(g2,l,"t",(SITE.legal||{})[k])});f.appendChild(g2);
  const cb=el("input");cb.type="checkbox";cb.checked=!!(SITE.legal||{}).validado;cb.style.width="auto";const cl=el("label");cl.append(cb," Textos legais validados por advogado (remove a nota de rascunho)");f.appendChild(cl);
+ const cb2=el("input");cb2.type="checkbox";cb2.checked=!!(SITE.legal||{}).mostrar;cb2.style.width="auto";const cl2=el("label");cl2.append(cb2," Mostrar no rodapé do site a caixa com Informação legal, Termos, Privacidade e Livro de Reclamações");f.appendChild(cl2);
  f.appendChild(el("button","b","Guardar conteúdos"));
  f.onsubmit=e=>{e.preventDefault();const o=JSON.parse(JSON.stringify(SITE)),ok=IT.filter(x=>(x.n||"").trim());
   if(ok.some(x=>x.l&&x.l.trim()&&!/^https?:\/\//.test(x.l.trim()))){say("#gm","As ligações das atrações têm de começar por https://",0);return}
   SF.forEach(([x,y])=>{o[x]=o[x]||{};o[x][y]=inp[x+"."+y].value.trim()});
   o.visitar.itens=ok.map(x=>({n:x.n.trim(),t:(x.t||"").trim(),d:(x.d||"").trim(),l:(x.l||"").trim()}));
-  o.legal=o.legal||{};LF.forEach(([k])=>{o.legal[k]=inp["legal."+k].value.trim()});o.legal.validado=cb.checked;
+  o.legal=o.legal||{};LF.forEach(([k])=>{o.legal[k]=inp["legal."+k].value.trim()});o.legal.validado=cb.checked;o.legal.mostrar=cb2.checked;if(cb2.checked&&!(o.legal.nome&&o.legal.nif&&o.legal.morada)&&!confirm("Os dados legais (nome, NIF e morada) ainda estão vazios. Mostrar a caixa mesmo assim?"))return;
   run(async()=>{SITE=o;lg("conteúdos",{r:"",n:"Conteúdos do site"},"");await put(PUB,"site.json",SITE,"Atualizou conteúdos do site");await persist("Atualizou conteúdos do site")})};
  v.appendChild(f)}
 if(tok){$("#tk").value=tok;enter()}

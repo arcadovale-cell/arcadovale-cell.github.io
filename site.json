@@ -13,7 +13,7 @@
   "maps": ""
  },
  "visitar": {
-  "titulo": "Visite a Serra do Açor",
+  "titulo": "Visite a Serra",
   "intro": "Venha ver as nossas peças e aproveite para conhecer a região.",
   "itens": [
    {
@@ -55,6 +55,7 @@
   "cae": "",
   "ral": "",
   "data": "",
-  "validado": false
+  "validado": false,
+  "mostrar": false
  }
 }
